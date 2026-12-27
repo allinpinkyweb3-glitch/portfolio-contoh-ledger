@@ -47,22 +47,53 @@ figure{margin:0}figcaption{color:var(--muted);font-size:14px;padding-top:8px}
 footer{padding:26px 0;color:var(--muted);font-size:14px}
 @media(max-width:760px){.hero-grid,.entry{grid-template-columns:minmax(0,1fr)}.hero{padding-top:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body{background-image:repeating-linear-gradient(var(--paper) 0 31px,var(--line) 32px);background-size:100% 32px}
+.hero{position:relative;overflow:hidden}
+.stamp{position:absolute;right:6%;top:36px;transform:rotate(10deg);border:3px double var(--accent);color:var(--accent);border-radius:50%;width:118px;height:118px;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-weight:700;padding:14px;animation:spinSlow 24s linear infinite}
+@keyframes spinSlow{to{transform:rotate(370deg)}}
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;font-family:var(--serif);font-size:20px;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.show{opacity:1;transform:none}
+.skill,.ledger,.entry{transition:transform .35s ease,box-shadow .35s ease}
+.skill:hover,.ledger:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:10px 12px 0 var(--paper2)}
+.entry:hover{transform:translateX(8px)}
+.photo{overflow:hidden;padding:0;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.photo:hover img{transform:scale(1.07)}
+.photo b{position:absolute;left:14px;bottom:14px;background:var(--paper);padding:6px 12px;border:1px solid var(--line);font-family:var(--sans);font-size:14px}
+.hero-photo{margin-top:26px;aspect-ratio:16/8}
+@media(prefers-reduced-motion:reduce){.stamp,.ticker div{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0;z-index:50}
+.orn{text-align:center;color:var(--accent);font-size:24px;letter-spacing:14px;padding:8px 0;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.06)}}
+h2.title::after{content:"";display:block;width:86px;height:3px;background:var(--accent);margin-top:12px;transform-origin:left;animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleX(.45)}to{transform:scaleX(1)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px) rotate(-.6deg)}}
+.btn{transition:transform .25s ease,background .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.orn,h2.title::after,.floaty{animation:none}}
 </style>
 </head>
-<body>
+<body><div class="progress" id="progress"></div>
 <header><div class="wrap"><nav>
 <div class="brand">[GANTI NAMA]</div>
 <div class="links"><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a></div>
 </nav></div></header>
 
 <main>
-<div class="hero"><div class="wrap"><div class="hero-grid">
+<div class="hero"><div class="stamp">Rapi<br>Terarsip<br>Terverifikasi</div><div class="wrap"><div class="hero-grid">
 <div>
 <h1>Admin keuangan yang membuat arsip mudah ditemukan lagi.</h1>
 <p class="lede">[GANTI NAMA], lulusan Akuntansi Syariah dengan pengalaman administrasi kampus. Terbiasa merapikan dokumen, mencatat transaksi, dan menyiapkan laporan yang bisa diperiksa ulang.</p>
-<div class="actions"><a class="btn primary" href="#pengalaman">Lihat pengalaman</a><a class="btn" href="#kontak">Hubungi saya</a></div>
+<div class="actions"><a class="btn primary" href="#pengalaman">Lihat pengalaman</a><a class="btn" href="#kontak">Hubungi saya</a></div><div class="photo hero-photo"><img src="https://picsum.photos/seed/ledger-desk/1200/600" alt="Foto contoh meja kerja"><b>[Ganti foto utama]</b></div>
 </div>
-<aside class="ledger" aria-label="Ringkasan">
+<aside class="ledger floaty" aria-label="Ringkasan">
 <h2>Ringkasan</h2>
 <div class="row"><span>Pendidikan</span><strong>S1 Akuntansi Syariah</strong></div>
 <div class="row"><span>IPK</span><strong>3,74</strong></div>
@@ -70,15 +101,15 @@ footer{padding:26px 0;color:var(--muted);font-size:14px}
 <div class="row"><span>Alat kerja</span><strong>Microsoft Excel</strong></div>
 <div class="row"><span>Fokus</span><strong>Laporan &amp; arsip dokumen</strong></div>
 </aside>
-</div></div></div>
+</div></div></div><div class="ticker"><div>Excel &nbsp;·&nbsp; Laporan keuangan &nbsp;·&nbsp; Arsip dokumen &nbsp;·&nbsp; Administrasi kampus &nbsp;·&nbsp; Rekonsiliasi &nbsp;·&nbsp; Excel &nbsp;·&nbsp; Laporan keuangan &nbsp;·&nbsp; Arsip dokumen &nbsp;·&nbsp; Administrasi kampus &nbsp;·&nbsp; Rekonsiliasi &nbsp;·&nbsp;</div></div>
 
-<section id="tentang"><div class="wrap">
+<section class="reveal" id="tentang"><div class="wrap">
 <h2 class="title">Tentang saya</h2>
 <p class="sub">[GANTI: ceritakan latar belakang, cara kerja, dan hal yang paling dikuasai dalam 3 sampai 5 kalimat. Tulis apa adanya, tanpa kalimat yang terlalu umum.]</p>
-<div class="photo">[GANTI FOTO]</div>
+<div class="photo"><img src="https://picsum.photos/seed/portrait-work/1000/750" alt="Foto contoh"><b>[Ganti foto]</b></div>
 </div></section>
 
-<section id="pengalaman"><div class="wrap">
+<div class="orn">✦ ❦ ✦</div><section class="reveal" id="pengalaman"><div class="wrap">
 <h2 class="title">Pengalaman</h2>
 <p class="sub">Urutan dari yang paling baru. Setiap pengalaman cukup berisi tugas utama dan hasil yang bisa dibuktikan.</p>
 <div class="entry"><div class="when">[GANTI TAHUN]</div><div><h3>Administrasi Kampus: [GANTI TEMPAT]</h3><p>Mengelola arsip dokumen, membantu pencatatan administrasi, dan menyiapkan kebutuhan laporan unit kerja.</p></div></div>
@@ -86,7 +117,7 @@ footer{padding:26px 0;color:var(--muted);font-size:14px}
 <div class="entry"><div class="when">[GANTI TAHUN]</div><div><h3>Pendidikan: S1 Akuntansi Syariah</h3><p>[GANTI NAMA KAMPUS], lulus [GANTI TAHUN], IPK 3,74.</p></div></div>
 </div></section>
 
-<section id="keahlian"><div class="wrap">
+<section class="reveal" id="keahlian"><div class="wrap">
 <h2 class="title">Keahlian</h2>
 <p class="sub">Yang benar-benar dipakai dalam pekerjaan sehari-hari.</p>
 <div class="skills">
@@ -97,22 +128,26 @@ footer{padding:26px 0;color:var(--muted);font-size:14px}
 </div>
 </div></section>
 
-<section id="galeri"><div class="wrap">
+<div class="orn">❦ ✦ ❦</div><section class="reveal" id="galeri"><div class="wrap">
 <h2 class="title">Galeri berkas</h2>
 <p class="sub">Tempat contoh kerja, sertifikat, atau kegiatan. Tutup data pribadi dan angka rahasia sebelum ditampilkan.</p>
 <div class="gallery">
-<figure><div class="photo">[GANTI FOTO 1]</div><figcaption>[Ganti keterangan]</figcaption></figure>
-<figure><div class="photo">[GANTI FOTO 2]</div><figcaption>[Ganti keterangan]</figcaption></figure>
-<figure><div class="photo">[GANTI FOTO 3]</div><figcaption>[Ganti keterangan]</figcaption></figure>
+<figure><div class="photo"><img src="https://picsum.photos/seed/arsip-kerja/800/600" alt="Foto contoh 1"><b>[Ganti foto 1]</b></div><figcaption>[Ganti keterangan]</figcaption></figure>
+<figure><div class="photo"><img src="https://picsum.photos/seed/laporan-kerja/800/600" alt="Foto contoh 2"><b>[Ganti foto 2]</b></div><figcaption>[Ganti keterangan]</figcaption></figure>
+<figure><div class="photo"><img src="https://picsum.photos/seed/kampus-kerja/800/600" alt="Foto contoh 3"><b>[Ganti foto 3]</b></div><figcaption>[Ganti keterangan]</figcaption></figure>
 </div>
 </div></section>
 
-<section id="kontak" class="contact"><div class="wrap">
+<section class="reveal" id="kontak" class="contact"><div class="wrap">
 <h2 class="title">Kontak</h2>
 <p class="sub">Untuk peluang kerja admin keuangan, akuntansi, atau administrasi kampus.</p>
 <div class="actions"><a class="btn" href="#">Email: [GANTI]</a><a class="btn" href="#">WhatsApp: [GANTI]</a><a class="btn" href="#">LinkedIn: [GANTI]</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">Contoh portofolio: semua tulisan [GANTI] wajib diganti sebelum dikirim untuk melamar.</div></footer>
+<script>
+document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
 </body>
 </html>
