@@ -160,6 +160,32 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .fbar{height:5px;border-radius:99px;background:rgba(238,243,234,.18);margin-top:18px;overflow:hidden;position:relative}
 .fbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fbf8f,#ffb042);border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1)}
 @media(max-width:640px){.flow{padding:24px 18px 18px}.flow h3{font-size:23px}}
+
+/* jendela Excel */
+.xl{margin-top:40px;border-radius:14px;overflow:hidden;box-shadow:0 24px 52px rgba(42,36,28,.28);border:1px solid #b9c4bb;font-family:var(--sans);background:#fff}
+.xl-title{background:#185c37;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px}
+.xl-title .xlogo{background:#fff;color:#185c37;font-weight:800;border-radius:4px;padding:1px 7px}
+.xl-title .dots{margin-left:auto;letter-spacing:6px;opacity:.85;font-size:12px}
+.xl-ribbon{background:#f3f2f1;border-bottom:1px solid #e1dfdd;padding:7px 14px;display:flex;gap:16px;font-size:12.5px;color:#444;overflow:hidden;white-space:nowrap}
+.xl-ribbon b{color:#185c37;border-bottom:2px solid #185c37;padding-bottom:3px}
+.xl-formula{display:flex;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid #e1dfdd;font-family:var(--mono);font-size:13px;color:#333;background:#fff}
+.xl-formula .cellref{border:1px solid #c8c6c4;border-radius:4px;padding:2px 10px;min-width:52px;text-align:center}
+.xl-formula .fx{color:#888;font-style:italic}
+#xlformula{white-space:nowrap;overflow:hidden}
+.xl-grid{overflow-x:auto}
+.xl table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;color:#222}
+.xl th,.xl td{border:1px solid #d4d4d4;padding:9px 12px;text-align:left}
+.xl thead th{background:#f3f2f1;color:#555;font-weight:500;text-align:center;font-size:12.5px}
+.xl tbody th{background:#f3f2f1;color:#555;font-weight:500;text-align:center;width:38px;font-size:12.5px}
+.xl tbody tr{transition:background .45s ease}
+.xl tbody tr.on{background:#e2efda;box-shadow:inset 0 0 0 2px #217346}
+.xl tbody tr.done{color:#3d6b4f}
+.xl .st{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.xl tr.on .st{color:#185c37;font-weight:700}
+.xl-tabs{display:flex;gap:2px;background:#f3f2f1;border-top:1px solid #e1dfdd;padding:6px 14px 0;font-size:13px}
+.xl-tabs span{padding:5px 16px;border-radius:6px 6px 0 0;color:#555}
+.xl-tabs .act{background:#fff;color:#185c37;font-weight:700;border:1px solid #e1dfdd;border-bottom-color:#fff}
+.xl-status{background:#185c37;color:#dff0e4;font-size:12px;padding:6px 14px;display:flex;justify-content:space-between}
 </style></head>
 <body>
 <div class="wrap">
@@ -211,18 +237,22 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <div><span class="no">d.</span><b>Perpajakan</b><span>Brevet A&amp;B dan CTT: PPN, PPh 21/23, perhitungan serta administrasi perpajakan.</span></div>
 <div><span class="no">e.</span><b>Administrasi</b><span>Surat, data unit, dan tindak lanjut berkas sampai selesai.</span></div>
 </div>
-<div class="flow" id="flow">
-<h3>Alur pencatatan harian</h3>
-<div class="fsub">Dari dokumen masuk sampai siap ditelusuri kembali.</div>
-<ol class="fsteps">
-<li><span class="fdot">1</span><div><b>Dokumen masuk</b><span>Bukti transaksi diterima dari unit.</span></div></li>
-<li><span class="fdot">2</span><div><b>Dicatat</b><span>Tanggal, keperluan, dan jumlah.</span></div></li>
-<li><span class="fdot">3</span><div><b>Diperiksa</b><span>Bukti pendukung dicocokkan.</span></div></li>
-<li><span class="fdot">4</span><div><b>Diarsipkan</b><span>Folder per bulan, mudah ditemukan.</span></div></li>
-<li><span class="fdot">5</span><div><b>Direkap di Microsoft Excel</b><span>Pivot, VLOOKUP, dan SUMIFS.</span></div></li>
-<li><span class="fdot">6</span><div><b>Dilaporkan</b><span>Siap ditelusuri kembali kapan pun.</span></div></li>
-</ol>
-<div class="fbar"><i id="fbarfill"></i></div>
+<div class="xl" id="xl">
+<div class="xl-title"><span class="xlogo">X</span><span>alur-pencatatan-harian.xlsx</span><span class="dots">— ▢ ✕</span></div>
+<div class="xl-ribbon"><span>File</span><b>Home</b><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span></div>
+<div class="xl-formula"><span class="cellref" id="xlref">A1</span><span class="fx">fx</span><span id="xlformula">=ALUR_PENCATATAN()</span></div>
+<div class="xl-grid"><table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody id="xlbody">
+<tr><th>1</th><td>Dokumen masuk</td><td>Bukti transaksi dari unit</td><td class="st">menunggu</td><td>—</td></tr>
+<tr><th>2</th><td>Dicatat</td><td>Tanggal, keperluan, jumlah</td><td class="st">menunggu</td><td>—</td></tr>
+<tr><th>3</th><td>Diperiksa</td><td>Bukti pendukung dicocokkan</td><td class="st">menunggu</td><td>—</td></tr>
+<tr><th>4</th><td>Diarsipkan</td><td>Folder per bulan</td><td class="st">menunggu</td><td>—</td></tr>
+<tr><th>5</th><td>Direkap</td><td>Microsoft Excel, Pivot dan SUMIFS</td><td class="st">menunggu</td><td>—</td></tr>
+<tr><th>6</th><td>Dilaporkan</td><td>Siap ditelusuri kembali</td><td class="st">menunggu</td><td>—</td></tr>
+</tbody></table></div>
+<div class="xl-tabs"><span class="act">Alur Harian</span><span>Rekap</span><span>Arsip</span></div>
+<div class="xl-status"><span id="xlready">Ready</span><span>100%</span></div>
 </div>
 </section>
 
@@ -288,11 +318,12 @@ const wal=document.getElementById('wallet');
 if(wal&&matchMedia('(hover:hover)').matches){wal.addEventListener('pointermove',e=>{const r=wal.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;wal.style.transform=`perspective(1100px) rotateY(${x*3}deg) rotateX(${-y*2.4}deg)`});wal.addEventListener('pointerleave',()=>wal.style.transform='')}
 </script>
 <script>
-(function(){const flow=document.getElementById('flow');if(!flow)return;const steps=[...flow.querySelectorAll('.fsteps li')],fill=document.getElementById('fbarfill');let i=-1,timer=null;
-function tick(){i++;if(i>=steps.length){steps.forEach(li=>{li.classList.remove('on','done');li.querySelector('.fdot').textContent=li.querySelector('.fdot').dataset.n});fill.style.width='0';i=-1;timer=setTimeout(tick,1400);return}
-steps.forEach((li,k)=>{li.classList.toggle('on',k===i);li.classList.toggle('done',k<i);li.querySelector('.fdot').textContent=k<i?'\u2713':li.querySelector('.fdot').dataset.n});
-fill.style.width=((i+1)/steps.length*100)+'%';timer=setTimeout(tick,1150)}
-steps.forEach((li,k)=>li.querySelector('.fdot').dataset.n=k+1);
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tick();o.disconnect()}}).observe(flow);})();
+(function(){const xl=document.getElementById('xl');if(!xl)return;const rows=[...xl.querySelectorAll('#xlbody tr')],ref=document.getElementById('xlref'),fx=document.getElementById('xlformula'),ready=document.getElementById('xlready');
+const forms=['=TERIMA_DOKUMEN()','=CATAT(tanggal;keperluan;jumlah)','=PERIKSA(bukti_pendukung)','=ARSIP(folder_per_bulan)','=SUMIFS(rekap;bulan;unit)','=LAPORAN(siap_ditelusuri)'];
+let i=-1;
+function tick(){i++;if(i>=rows.length){rows.forEach(r=>{r.classList.remove('on','done');r.cells[3].textContent='menunggu';r.cells[4].textContent='—'});ref.textContent='A1';fx.textContent='=ALUR_PENCATATAN()';ready.textContent='Ready';i=-1;setTimeout(tick,1600);return}
+rows.forEach((r,k)=>{r.classList.toggle('on',k===i);r.classList.toggle('done',k<i);r.cells[3].textContent=k<i?'selesai ✓':k===i?'proses…':'menunggu';r.cells[4].textContent=k<i?'✓':'—'});
+ref.textContent='A'+(i+1);fx.textContent=forms[i];ready.textContent='Baris '+(i+1)+' dari 6';setTimeout(tick,1200)}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tick();o.disconnect()}}).observe(xl);})();
 </script>
 </body></html>
