@@ -211,6 +211,23 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .xl col.c1{width:34px}.xl col.c2{width:27%}.xl col.c3{width:38%}.xl col.c4{width:23%}.xl col.c5{width:12%}
 .xl .st{overflow-wrap:normal;word-break:normal}
 @media(max-width:640px){.xl .st{font-size:11px}}
+
+/* hidup halus 2 */
+.js h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordin .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+.hero-photo{overflow:hidden}
+.hero-photo img{animation:breath 18s ease-in-out infinite alternate}
+@keyframes breath{from{transform:scale(1)}to{transform:scale(1.06)}}
+.js .sec-no{opacity:0;transform:scale(.7)}
+.js .show .sec-no{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.contact a.big{position:relative}
+.contact a.big:after{content:"";position:absolute;left:0;bottom:10px;height:3px;width:0;background:var(--accent);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.contact a.big:hover:after,.contact a.big:focus:after{width:min(320px,70%)}
+#pengalaman .row{position:relative;padding-left:26px}
+#pengalaman .row:before{content:"";position:absolute;left:6px;top:34px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:3px solid var(--teal);z-index:1}
+#pengalaman .row:after{content:"";position:absolute;left:11px;top:48px;bottom:-6px;width:2px;background:linear-gradient(var(--teal),var(--accent));opacity:.35}
+#pengalaman .row:last-child:after{display:none}
+@media(prefers-reduced-motion:reduce){.hero-photo img,h1 .w{animation:none}.js h1 .w{opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="wrap">
@@ -222,7 +239,7 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <path fill="none" stroke="#175e50" stroke-width="3" opacity=".75"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="M0,70 C240,120 420,20 720,65 C1020,110 1220,25 1440,70;M0,55 C260,105 460,40 760,85 C1060,125 1240,45 1440,55;M0,70 C240,120 420,20 720,65 C1020,110 1220,25 1440,70"/></path>
 <path fill="none" stroke="#8a4b1f" stroke-width="2" opacity=".55"><animate attributeName="d" dur="17s" repeatCount="indefinite" values="M0,92 C300,135 560,55 900,95 C1180,128 1320,70 1440,92;M0,80 C320,120 600,75 940,110 C1200,140 1340,85 1440,80;M0,92 C300,135 560,55 900,95 C1180,128 1320,70 1440,92"/></path>
 </svg>
-<h1>Akuntansi rapi,<br><em>pajak beres.</em></h1>
+<h1><span class="w" style="animation-delay:.05s">Akuntansi</span> <span class="w" style="animation-delay:.18s">rapi,</span><br><em><span class="w" style="animation-delay:.34s">pajak</span> <span class="w" style="animation-delay:.47s">beres.</span></em></h1>
 <div class="hero-grid">
 <p class="lede">Saya <strong>Nafila Firda Dhiyaulhaq</strong>, staf keuangan dan akuntansi dengan pengalaman <strong><span class="count" data-to="3" data-suffix=" tahun lebih">3 tahun lebih</span></strong> dalam pengelolaan transaksi keuangan, penyusunan laporan keuangan, rekonsiliasi akun, dan perencanaan anggaran tahunan. Lulusan <strong>S1 Akuntansi Syariah, IPK <span class="count" data-to="3.74" data-dec="2">3,74</span></strong>, bersertifikasi <strong>Brevet A&amp;B dan Certified Tax Technician (CTT)</strong>. Teliti, analitis, dan berkomitmen pada akurasi data serta kepatuhan prosedur keuangan.</p>
 <div class="facts">
