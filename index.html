@@ -196,6 +196,17 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .xl-title{font-size:12.5px}
 #xlformula{font-size:11.5px}
 }
+
+.xl table{table-layout:fixed}
+.xl th:first-child{width:34px}
+@media(max-width:640px){
+.xl{max-width:100%}
+.xl-grid{overflow-x:hidden}
+.xl table{width:100%;min-width:0}
+.xl th,.xl td{overflow-wrap:anywhere;hyphens:auto}
+.xl-ribbon{flex-wrap:wrap;white-space:normal}
+#xlformula{white-space:normal;overflow-wrap:anywhere}
+}
 </style></head>
 <body>
 <div class="wrap">
