@@ -232,6 +232,25 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 #pengalaman .row{padding-left:34px}
 #pengalaman .row:before{left:4px;top:30px;width:15px;height:15px;background:var(--accent);border:3px solid var(--teal)}
 #pengalaman .row:after{left:12px;top:50px;width:3px;opacity:.65}
+
+/* folder arsip pengalaman */
+.folder{margin-top:36px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fback{background:linear-gradient(#f6bd16,#eaa90a);border-radius:14px 14px 0 0;padding:14px 22px 0;position:relative}
+.fback:before{content:"";position:absolute;left:0;top:-26px;width:46%;height:28px;background:#f6bd16;border-radius:12px 22px 0 0}
+.fpapers{position:relative;z-index:1}
+.fpaper{background:#fffdf6;border:1px solid #e3d5b8;border-bottom:none;border-radius:10px 10px 0 0;padding:22px 24px 8px;margin:0 14px;box-shadow:0 -4px 14px rgba(120,90,20,.12);overflow:hidden;max-height:0;opacity:0;padding-top:0;padding-bottom:0;transition:max-height .8s cubic-bezier(.22,1,.36,1),opacity .5s ease,padding .8s ease}
+.fpaper.peek{max-height:118px;opacity:1;padding-top:22px}
+.fpaper.open{max-height:640px;opacity:1;padding-top:22px;padding-bottom:18px}
+.fpaper .when{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.fpaper h3{margin:6px 0 8px;font-size:21px}
+.fpaper p{margin:0;color:#5a5041;line-height:1.65}
+.fpaper .note{margin-top:12px}
+.ffront{background:linear-gradient(#ffd21f,#ffb800);border-radius:0 0 16px 16px;padding:26px 24px 30px;position:relative;z-index:2;box-shadow:0 18px 34px rgba(150,105,0,.25);clip-path:polygon(0 22%,58% 22%,66% 0,100% 0,100% 100%,0 100%)}
+.ffront b{letter-spacing:.14em;font-size:14px;color:#7a5600}
+.ffront span{display:block;margin-top:6px;color:#8a6400;font-size:14px}
+.farrow{position:absolute;right:24px;bottom:22px;font-size:22px;color:#7a5600;transition:transform .5s ease}
+.folder[data-step="3"] .farrow{transform:rotate(180deg)}
+@media(max-width:640px){.fpaper{margin:0 6px;padding-left:18px;padding-right:18px}.fpaper.peek{max-height:132px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -260,18 +279,14 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <main>
 <section id="pengalaman" class="reveal">
 <div class="sec-head"><div class="sec-no">01</div><h2>Pengalaman. <span class="soft">Yang benar-benar dikerjakan.</span></h2></div>
-<div class="row"><div class="when">Jan 2024 – sekarang</div>
-<div><h3>Staf Keuangan, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3>
-<p>Mengelola pencatatan transaksi keuangan harian, bulanan, dan tahunan secara akurat dan tepat waktu. Menyusun laporan keuangan (neraca, laba rugi, arus kas), melakukan monitoring dan rekonsiliasi akun secara berkala agar saldo balance dan minim selisih, serta menyusun rencana anggaran dan belanja tahunan, dari pengumpulan rencana kegiatan divisi, penyesuaian dengan pendapatan, sampai persetujuan pimpinan. Berkoordinasi dengan seluruh divisi terkait realisasi anggaran dan laporan berkala kepada pimpinan.</p></div>
-<div class="note">“Berkas yang baik adalah berkas yang ditemukan orang lain tanpa bertanya.”</div></div>
-<div class="row"><div class="when">Okt – Des 2023</div>
-<div><h3>Staf Administrasi, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3>
-<p>Membantu pencatatan transaksi dan pengarsipan bukti keuangan, serta penyusunan laporan keuangan bulanan dan rekonsiliasi bank.</p></div>
-<div class="note"></div></div>
-<div class="row"><div class="when">2023 – sekarang</div>
-<div><h3>Pengalaman Organisasi</h3>
-<p>Divisi Rumah Tangga Majelis Pengajian Difabel, Semarang (Maret 2024 – sekarang): koordinasi teknis persiapan kegiatan dan membantu sebagai penerjemah bahasa isyarat. Administrasi Center of Al Inaaroh Future Studies, Batang (Agustus – Oktober 2023): mengelola database anggota, surat-menyurat, arsip dokumen, dan anggaran kegiatan.</p></div>
-<div class="note">Teliti di angka, hadir juga untuk orang.</div></div>
+<div class="folder" id="folder" data-step="0" tabindex="0" role="button" aria-label="Buka arsip pengalaman bertahap">
+<div class="fback"><div class="fpapers">
+<article class="fpaper peek"><div class="when">Jan 2024 – sekarang</div><h3>Staf Keuangan, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3><p>Mengelola pencatatan transaksi keuangan harian, bulanan, dan tahunan secara akurat dan tepat waktu. Menyusun laporan keuangan (neraca, laba rugi, arus kas), melakukan monitoring dan rekonsiliasi akun secara berkala agar saldo balance dan minim selisih, serta menyusun rencana anggaran dan belanja tahunan, dari pengumpulan rencana kegiatan divisi, penyesuaian dengan pendapatan, sampai persetujuan pimpinan. Berkoordinasi dengan seluruh divisi terkait realisasi anggaran dan laporan berkala kepada pimpinan.</p><div class="note">“Berkas yang baik adalah berkas yang ditemukan orang lain tanpa bertanya.”</div></article>
+<article class="fpaper"><div class="when">Okt – Des 2023</div><h3>Staf Administrasi, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3><p>Membantu pencatatan transaksi dan pengarsipan bukti keuangan, serta penyusunan laporan keuangan bulanan dan rekonsiliasi bank.</p></article>
+<article class="fpaper"><div class="when">2023 – sekarang</div><h3>Pengalaman Organisasi</h3><p>Divisi Rumah Tangga Majelis Pengajian Difabel, Semarang (Maret 2024 – sekarang): koordinasi teknis persiapan kegiatan dan membantu sebagai penerjemah bahasa isyarat. Administrasi Center of Al Inaaroh Future Studies, Batang (Agustus – Oktober 2023): mengelola database anggota, surat-menyurat, arsip dokumen, dan anggaran kegiatan.</p><div class="note">Teliti di angka, hadir juga untuk orang.</div></article>
+</div></div>
+<div class="ffront"><b>ARSIP PENGALAMAN</b><span>Staf Keuangan UNISSULA, 2023 – sekarang</span><span class="farrow">⌄</span></div>
+</div>
 </section>
 
 <section id="keahlian" class="reveal">
@@ -371,5 +386,10 @@ function tick(){i++;if(i>=rows.length){rows.forEach(r=>{r.classList.remove('on',
 rows.forEach((r,k)=>{r.classList.toggle('on',k===i);r.classList.toggle('done',k<i);r.cells[3].textContent=k<i?'selesai ✓':k===i?'proses…':'menunggu';r.cells[4].textContent=k<i?'✓':'—'});
 ref.textContent='A'+(i+1);fx.textContent=forms[i];ready.textContent='Baris '+(i+1)+' dari 6';setTimeout(tick,1200)}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tick();o.disconnect()}}).observe(xl);})();
+</script>
+<script>
+(function(){const f=document.getElementById('folder');if(!f)return;const papers=[...f.querySelectorAll('.fpaper')];let step=0;
+function go(){step=step>=3?0:step+1;f.dataset.step=step;papers.forEach((p,i)=>{p.classList.toggle('open',i<step);p.classList.toggle('peek',step===0&&i===0)})}
+f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});})();
 </script>
 </body></html>
