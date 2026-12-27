@@ -23,7 +23,7 @@ a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{o
 .menu .panel a{display:block;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:650}
 .menu .panel a:hover{background:var(--paper2)}
 .hero{position:relative;padding:92px 0 64px;overflow:hidden}
-.waves{position:absolute;inset:-40px -10% auto;height:340px;pointer-events:none;opacity:.9}
+.waves{position:absolute;inset:-30px -6% auto;height:380px;pointer-events:none;opacity:.9}
 .waves svg{width:120%;height:100%;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(2%)}}
 .hero .wrap{position:relative}
@@ -76,7 +76,16 @@ footer .big{font-family:var(--serif);font-size:52px}
 <div class="panel"><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#galeri">Galeri berkas</a><a href="#pendidikan">Pendidikan</a><a href="#kontak">Kontak</a></div></div>
 
 <header class="hero">
-<div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 340" preserveAspectRatio="none"><path d="M0,120 C240,220 420,20 720,110 C1020,200 1200,40 1440,130 L1440,0 L0,0 Z" fill="#2a9d8f" opacity=".35"/><path d="M0,170 C260,260 480,70 780,150 C1080,230 1240,90 1440,170 L1440,0 L0,0 Z" fill="#176b5d" opacity=".28"/><path d="M0,80 C300,160 520,0 840,80 C1120,150 1280,20 1440,80 L1440,0 L0,0 Z" fill="#8a4b1f" opacity=".18"/></svg></div>
+<div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 380" preserveAspectRatio="none">
+<defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a9d8f"/><stop offset="1" stop-color="#176b5d"/></linearGradient>
+<linearGradient id="wg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a4b1f"/><stop offset="1" stop-color="#d9a05b"/></linearGradient></defs>
+<path fill="url(#wg1)" opacity=".30"><animate attributeName="d" dur="11s" repeatCount="indefinite" values="M0,150 C220,250 420,40 720,130 C1020,220 1220,50 1440,150 L1440,0 L0,0 Z;M0,120 C260,210 460,80 760,160 C1060,240 1240,90 1440,120 L1440,0 L0,0 Z;M0,150 C220,250 420,40 720,130 C1020,220 1220,50 1440,150 L1440,0 L0,0 Z"/></path>
+<path fill="url(#wg1)" opacity=".22"><animate attributeName="d" dur="16s" repeatCount="indefinite" values="M0,200 C280,290 500,110 800,190 C1100,270 1260,130 1440,200 L1440,0 L0,0 Z;M0,170 C300,250 540,150 840,220 C1140,290 1280,160 1440,170 L1440,0 L0,0 Z;M0,200 C280,290 500,110 800,190 C1100,270 1260,130 1440,200 L1440,0 L0,0 Z"/></path>
+<path fill="url(#wg2)" opacity=".16"><animate attributeName="d" dur="20s" repeatCount="indefinite" values="M0,90 C320,170 560,10 880,90 C1160,160 1300,30 1440,90 L1440,0 L0,0 Z;M0,120 C340,190 600,50 920,120 C1200,190 1320,60 1440,120 L1440,0 L0,0 Z;M0,90 C320,170 560,10 880,90 C1160,160 1300,30 1440,90 L1440,0 L0,0 Z"/></path>
+<g fill="#fffdf7" opacity=".55"><circle r="4"><animateMotion dur="9s" repeatCount="indefinite" path="M-20,210 C300,290 560,140 900,220 C1180,280 1340,190 1480,230"/></circle>
+<circle r="3"><animateMotion dur="13s" repeatCount="indefinite" path="M-20,160 C340,240 620,90 980,170 C1240,230 1360,140 1480,180"/></circle>
+<circle r="5"><animateMotion dur="17s" repeatCount="indefinite" path="M-20,250 C360,320 680,190 1040,260 C1280,300 1380,240 1480,270"/></circle></g>
+</svg></div>
 <div class="wrap">
 <div class="hello">Halo, saya [GANTI NAMA], seorang</div>
 <h1>Admin Keuangan</h1>
