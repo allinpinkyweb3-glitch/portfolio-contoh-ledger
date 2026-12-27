@@ -132,6 +132,15 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .wcard.active{transform:translateY(-205px) scale(1.015);z-index:40;box-shadow:0 34px 70px rgba(42,36,28,.38)}
 .pocket{z-index:25}
 @media(max-width:640px){.wallet{height:800px;margin-top:170px}.wcard.active{transform:translateY(-185px) scale(1.01)}}
+
+/* hidup halus */
+.js .row,.js .index div,.js .facts div{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.js .show .row,.js .show .index div,.js hero.show .facts div,.js .hero .facts div{opacity:1;transform:none}
+.js .row:nth-child(2){transition-delay:.08s}.js .row:nth-child(3){transition-delay:.16s}.js .row:nth-child(4){transition-delay:.24s}
+.js .index div:nth-child(2){transition-delay:.07s}.js .index div:nth-child(3){transition-delay:.14s}.js .index div:nth-child(4){transition-delay:.21s}.js .index div:nth-child(5){transition-delay:.28s}
+.wallet{transition:transform .5s ease;transform-style:preserve-3d}
+.count{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.js .row,.js .index div{opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="wrap">
@@ -145,7 +154,7 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 </svg>
 <h1>Akuntansi rapi,<br><em>pajak beres.</em></h1>
 <div class="hero-grid">
-<p class="lede">Saya <strong>Nafila Firda Dhiyaulhaq</strong>, staf keuangan dan akuntansi dengan pengalaman <strong>3 tahun lebih</strong> dalam pengelolaan transaksi keuangan, penyusunan laporan keuangan, rekonsiliasi akun, dan perencanaan anggaran tahunan. Lulusan <strong>S1 Akuntansi Syariah, IPK 3,74</strong>, bersertifikasi <strong>Brevet A&amp;B dan Certified Tax Technician (CTT)</strong>. Teliti, analitis, dan berkomitmen pada akurasi data serta kepatuhan prosedur keuangan.</p>
+<p class="lede">Saya <strong>Nafila Firda Dhiyaulhaq</strong>, staf keuangan dan akuntansi dengan pengalaman <strong><span class="count" data-to="3" data-suffix=" tahun lebih">3 tahun lebih</span></strong> dalam pengelolaan transaksi keuangan, penyusunan laporan keuangan, rekonsiliasi akun, dan perencanaan anggaran tahunan. Lulusan <strong>S1 Akuntansi Syariah, IPK <span class="count" data-to="3.74" data-dec="2">3,74</span></strong>, bersertifikasi <strong>Brevet A&amp;B dan Certified Tax Technician (CTT)</strong>. Teliti, analitis, dan berkomitmen pada akurasi data serta kepatuhan prosedur keuangan.</p>
 <div class="facts">
 <div><span>Pendidikan</span><b>S1 Akuntansi Syariah</b></div>
 <div><span>Pengalaman</span><b>3 tahun lebih, keuangan kampus</b></div>
@@ -206,7 +215,7 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <section id="pendidikan" class="reveal">
 <div class="sec-head"><div class="sec-no">04</div><h2>Pendidikan.</h2></div>
 <div class="row"><div class="when">2023</div>
-<div><h3>S1 Akuntansi Syariah, UIN Walisongo Semarang</h3><p>IPK 3,74.</p>
+<div><h3>S1 Akuntansi Syariah, UIN Walisongo Semarang</h3><p>IPK <span class="count" data-to="3.74" data-dec="2">3,74</span>.</p>
 <p style="margin-top:14px"><strong>Skripsi:</strong> Analisis Pengaruh Pendapatan Premi, Klaim, Hasil Investasi dan Hasil Underwriting terhadap Pertumbuhan Aset Asuransi Syariah yang Terdaftar di OJK Tahun 2017–2021.</p>
 <p style="margin-top:10px">Penelitian kuantitatif atas laporan keuangan 7 perusahaan asuransi syariah (35 observasi), diolah dengan regresi data panel di EViews. Hasilnya: pendapatan premi berpengaruh positif signifikan terhadap pertumbuhan aset, klaim berpengaruh negatif signifikan, sedangkan hasil investasi dan hasil underwriting tidak berpengaruh signifikan.</p>
 <p style="margin-top:14px"><a href="https://share.google/kmm07pj604PG7EOZn" target="_blank" rel="noopener">Baca skripsinya ↗</a></p></div>
@@ -246,5 +255,11 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){type();o.disconnect()
 </script>
 <script>
 document.querySelectorAll('.wcard').forEach(c=>{const t=()=>{const was=c.classList.contains('active');document.querySelectorAll('.wcard').forEach(x=>x.classList.remove('active'));document.getElementById('wallet').classList.toggle('has-active',!was);if(!was)c.classList.add('active')};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+</script>
+<script>
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||0),suf=el.dataset.suffix||'';const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1100),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+const wal=document.getElementById('wallet');
+if(wal&&matchMedia('(hover:hover)').matches){wal.addEventListener('pointermove',e=>{const r=wal.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;wal.style.transform=`perspective(1100px) rotateY(${x*3}deg) rotateX(${-y*2.4}deg)`});wal.addEventListener('pointerleave',()=>wal.style.transform='')}
 </script>
 </body></html>
