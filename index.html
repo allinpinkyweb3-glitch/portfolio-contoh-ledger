@@ -141,6 +141,25 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .wallet{transition:transform .5s ease;transform-style:preserve-3d}
 .count{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.js .row,.js .index div{opacity:1;transform:none}}
+
+/* alur kerja hidup */
+.flow{margin-top:40px;background:linear-gradient(135deg,var(--deep),var(--teal) 135%);color:var(--ondark);border-radius:22px;padding:30px 30px 24px;box-shadow:0 22px 48px var(--ledger-shadow);overflow:hidden;position:relative}
+.flow:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 88% -10%,rgba(255,200,110,.28),transparent 65%);pointer-events:none}
+.flow h3{font-family:var(--serif);font-size:27px;font-weight:600;margin:0 0 4px;position:relative}
+.flow .fsub{opacity:.75;font-size:14px;margin-bottom:22px;position:relative}
+.fsteps{list-style:none;margin:0;padding:0;position:relative}
+.fsteps:before{content:"";position:absolute;left:17px;top:14px;bottom:14px;width:2px;background:rgba(238,243,234,.22)}
+.fsteps li{display:flex;gap:16px;align-items:flex-start;padding:11px 12px;border-radius:14px;opacity:.45;transition:opacity .5s ease,background .5s ease,transform .5s ease;position:relative}
+.fsteps li.on{opacity:1;background:rgba(255,248,236,.10);transform:translateX(4px)}
+.fsteps li.done{opacity:.92}
+.fdot{flex:0 0 36px;height:36px;border-radius:50%;border:2px solid rgba(238,243,234,.5);display:grid;place-items:center;font-family:var(--mono);font-size:13px;background:var(--deep);position:relative;z-index:1;transition:background .4s ease,border-color .4s ease,color .4s ease}
+.fsteps li.on .fdot{background:#ffb042;border-color:#ffb042;color:#26332c}
+.fsteps li.done .fdot{background:#2fbf8f;border-color:#2fbf8f;color:#10312a}
+.fsteps b{display:block;font-size:16.5px}
+.fsteps span{opacity:.78;font-size:14px}
+.fbar{height:5px;border-radius:99px;background:rgba(238,243,234,.18);margin-top:18px;overflow:hidden;position:relative}
+.fbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fbf8f,#ffb042);border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+@media(max-width:640px){.flow{padding:24px 18px 18px}.flow h3{font-size:23px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -192,7 +211,19 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <div><span class="no">d.</span><b>Perpajakan</b><span>Brevet A&amp;B dan CTT: PPN, PPh 21/23, perhitungan serta administrasi perpajakan.</span></div>
 <div><span class="no">e.</span><b>Administrasi</b><span>Surat, data unit, dan tindak lanjut berkas sampai selesai.</span></div>
 </div>
-<div class="ledger" id="typewriter"></div>
+<div class="flow" id="flow">
+<h3>Alur pencatatan harian</h3>
+<div class="fsub">Dari dokumen masuk sampai siap ditelusuri kembali.</div>
+<ol class="fsteps">
+<li><span class="fdot">1</span><div><b>Dokumen masuk</b><span>Bukti transaksi diterima dari unit.</span></div></li>
+<li><span class="fdot">2</span><div><b>Dicatat</b><span>Tanggal, keperluan, dan jumlah.</span></div></li>
+<li><span class="fdot">3</span><div><b>Diperiksa</b><span>Bukti pendukung dicocokkan.</span></div></li>
+<li><span class="fdot">4</span><div><b>Diarsipkan</b><span>Folder per bulan, mudah ditemukan.</span></div></li>
+<li><span class="fdot">5</span><div><b>Direkap di Microsoft Excel</b><span>Pivot, VLOOKUP, dan SUMIFS.</span></div></li>
+<li><span class="fdot">6</span><div><b>Dilaporkan</b><span>Siap ditelusuri kembali kapan pun.</span></div></li>
+</ol>
+<div class="fbar"><i id="fbarfill"></i></div>
+</div>
 </section>
 
 <section id="sertifikat" class="reveal">
@@ -246,12 +277,6 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const lines=['alur pencatatan harian','-----------------------','dokumen masuk','  dicatat: tanggal, keperluan, jumlah','  diperiksa: bukti pendukung','  diarsipkan: folder per bulan','  direkap: Microsoft Excel','  dilaporkan: siap ditelusuri kembali'];
-const tw=document.getElementById('typewriter');let li=0,ch=0;
-function type(){if(li>=lines.length)return;const line=lines[li];
-if(ch<=line.length){tw.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+line.slice(0,ch)+'▌';ch++;setTimeout(type,30)}
-else{li++;ch=0;setTimeout(type,240)}}
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){type();o.disconnect()}}).observe(tw);
 </script>
 <script>
 document.querySelectorAll('.wcard').forEach(c=>{const t=()=>{const was=c.classList.contains('active');document.querySelectorAll('.wcard').forEach(x=>x.classList.remove('active'));document.getElementById('wallet').classList.toggle('has-active',!was);if(!was)c.classList.add('active')};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
@@ -261,5 +286,13 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll('.count').forEach(el=>cio.observe(el));
 const wal=document.getElementById('wallet');
 if(wal&&matchMedia('(hover:hover)').matches){wal.addEventListener('pointermove',e=>{const r=wal.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;wal.style.transform=`perspective(1100px) rotateY(${x*3}deg) rotateX(${-y*2.4}deg)`});wal.addEventListener('pointerleave',()=>wal.style.transform='')}
+</script>
+<script>
+(function(){const flow=document.getElementById('flow');if(!flow)return;const steps=[...flow.querySelectorAll('.fsteps li')],fill=document.getElementById('fbarfill');let i=-1,timer=null;
+function tick(){i++;if(i>=steps.length){steps.forEach(li=>{li.classList.remove('on','done');li.querySelector('.fdot').textContent=li.querySelector('.fdot').dataset.n});fill.style.width='0';i=-1;timer=setTimeout(tick,1400);return}
+steps.forEach((li,k)=>{li.classList.toggle('on',k===i);li.classList.toggle('done',k<i);li.querySelector('.fdot').textContent=k<i?'\u2713':li.querySelector('.fdot').dataset.n});
+fill.style.width=((i+1)/steps.length*100)+'%';timer=setTimeout(tick,1150)}
+steps.forEach((li,k)=>li.querySelector('.fdot').dataset.n=k+1);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tick();o.disconnect()}}).observe(flow);})();
 </script>
 </body></html>
