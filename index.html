@@ -112,6 +112,17 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .pocket .plabel{position:absolute;left:34px;bottom:30px;color:#fff8ec;font-size:30px;font-weight:600}
 .pocket .phint{position:absolute;right:34px;bottom:38px;color:rgba(255,248,236,.65);font-family:var(--mono);font-size:12px}
 @media(max-width:640px){.wallet{height:640px}.wcard{height:500px;padding:14px}.wcard img{height:360px}.wcard .whead b{font-size:13px}.pocket{height:290px}.pocket .plabel{font-size:24px;left:24px}.pocket .phint{display:none}}
+
+/* wallet menyatu */
+.wallet{height:780px;margin-bottom:28px}
+.wcard{left:3%;right:3%;height:600px;padding:16px 18px 0;overflow:hidden}
+.wcard:nth-child(1){top:0}.wcard:nth-child(2){top:52px}.wcard:nth-child(3){top:104px}.wcard:nth-child(4){top:156px}
+.wcard img{width:100%;height:500px;object-fit:cover;object-position:top center;margin:14px 0 0;padding:0;border-radius:12px 12px 0 0}
+.wcard.active{transform:translateY(-170px)}
+.pocket{height:360px;border-radius:28px}
+.pocket .phint{display:none}
+.wallet + .note{margin-top:8px;position:relative;z-index:1}
+@media(max-width:640px){.wallet{height:720px}.wcard{height:560px}.wcard img{height:460px}.pocket{height:330px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -178,7 +189,7 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat sebutan profesi CTT"><div class="whead"><b>Sebutan Profesi CTT</b><span>ATPI, 2031</span></div><img src="sertifikat/ctt-profesi.jpg" alt="Sertifikat sebutan profesi CTT, data pribadi disensor" loading="lazy"></div>
 <div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat Brevet A dan B"><div class="whead"><b>Brevet A&amp;B Terapan</b><span>PAJAK</span></div><img src="sertifikat/brevet-ab.jpg" alt="Sertifikat Brevet A dan B Terapan, nomor disensor" loading="lazy"></div>
 <div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat BNSP"><div class="whead"><b>Jasa Pengelola Keuangan</b><span>BNSP</span></div><img src="sertifikat/bnsp-keuangan.jpg" alt="Sertifikat Kompetensi BNSP, nomor disensor" loading="lazy"></div>
-<div class="pocket"><span class="plabel">Sertifikat</span><span class="phint">klik kartunya</span></div>
+<div class="pocket"><span class="plabel">Sertifikat</span></div>
 </div>
 <p class="note">Nomor sertifikat dan data pribadi disensor pada gambar. Dokumen asli tersedia saat proses rekrutmen.</p>
 </section>
