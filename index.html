@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <title>Portofolio Admin Keuangan</title>
 <style>
 /* Hallmark · genre: editorial · theme: ledger paper · signature: buku kas yang rapi */
 :root{
 --paper:#f7f2e7;--paper2:#efe5d2;--ink:#2b2118;--muted:#6f5f4c;--line:#d8c9ae;
---accent:#8a4b1f;--accent2:#315c46;--card:#fffaf0;--serif:Georgia,'Times New Roman',serif;
---sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+--accent:#8a4b1f;--accent2:#315c46;--card:#fffaf0;--serif:'Fraunces',Georgia,serif;
+--sans:'Public Sans',system-ui,sans-serif}
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
 a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
@@ -78,6 +79,16 @@ h2.title::after{content:"";display:block;width:86px;height:3px;background:var(--
 .btn:hover{transform:translateY(-3px)}
 .btn:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.orn,h2.title::after,.floaty{animation:none}}
+
+::selection{background:var(--accent);color:var(--paper)}
+.sub::first-letter{font-family:var(--serif);font-size:1.5em;color:var(--accent)}
+.skill{position:relative;overflow:hidden}
+.skill::before{content:"";position:absolute;inset:auto -30% -55% auto;width:130px;height:130px;border:1px solid var(--line);border-radius:50%;transition:transform .6s ease}
+.skill:hover::before{transform:scale(1.5)}
+.entry .when::before{content:"— "}
+.photo img{filter:sepia(.28) saturate(.85)}
+.photo:hover img{filter:none}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--paper) 88%,transparent)}
 </style>
 </head>
 <body><div class="progress" id="progress"></div>
