@@ -89,6 +89,20 @@ h2.title::after{content:"";display:block;width:86px;height:3px;background:var(--
 .photo img{filter:sepia(.28) saturate(.85)}
 .photo:hover img{filter:none}
 header{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--paper) 88%,transparent)}
+
+.hero-photo{border-radius:180px 180px 18px 18px}
+.photo{border-radius:16px}
+.band{background:var(--accent2);color:var(--paper);padding:34px 0;border:0}
+.band .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.band b{font-family:var(--serif);font-size:44px;display:block;line-height:1}
+.band span{color:var(--paper2)}
+.bar{height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:var(--w);background:var(--accent);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s ease}
+.show .bar i{transform:scaleX(1)}
+.entry{position:relative;padding-left:26px}
+.entry::before{content:"";position:absolute;left:0;top:34px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.entry::after{content:"";position:absolute;left:7px;top:52px;bottom:0;width:2px;background:var(--line)}
+h1{background:linear-gradient(transparent 62%,var(--paper2) 62%)}
 </style>
 </head>
 <body><div class="progress" id="progress"></div>
@@ -114,6 +128,12 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);background:col
 </aside>
 </div></div></div><div class="ticker"><div>Excel &nbsp;·&nbsp; Laporan keuangan &nbsp;·&nbsp; Arsip dokumen &nbsp;·&nbsp; Administrasi kampus &nbsp;·&nbsp; Rekonsiliasi &nbsp;·&nbsp; Excel &nbsp;·&nbsp; Laporan keuangan &nbsp;·&nbsp; Arsip dokumen &nbsp;·&nbsp; Administrasi kampus &nbsp;·&nbsp; Rekonsiliasi &nbsp;·&nbsp;</div></div>
 
+<section class="band"><div class="wrap">
+<div><b>3 tahun</b><span>administrasi kampus</span></div>
+<div><b>3,74</b><span>IPK Akuntansi Syariah</span></div>
+<div><b>Excel</b><span>rekap dan laporan</span></div>
+<div><b>Arsip</b><span>dokumen mudah ditemukan</span></div>
+</div></section>
 <section class="reveal" id="tentang"><div class="wrap">
 <h2 class="title">Tentang saya</h2>
 <p class="sub">[GANTI: ceritakan latar belakang, cara kerja, dan hal yang paling dikuasai dalam 3 sampai 5 kalimat. Tulis apa adanya, tanpa kalimat yang terlalu umum.]</p>
@@ -132,10 +152,10 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);background:col
 <h2 class="title">Keahlian</h2>
 <p class="sub">Yang benar-benar dipakai dalam pekerjaan sehari-hari.</p>
 <div class="skills">
-<div class="skill"><h3>Microsoft Excel</h3><p>Rekap data, tabel laporan, dan pemeriksaan angka.</p></div>
+<div class="skill"><h3>Microsoft Excel</h3><p>Rekap data, tabel laporan, dan pemeriksaan angka.</p><div class="bar" style="--w:92%"><i></i></div><div class="bar" style="--w:88%"><i></i></div><div class="bar" style="--w:95%"><i></i></div><div class="bar" style="--w:90%"><i></i></div></div>
 <div class="skill"><h3>Laporan keuangan</h3><p>Menyusun catatan transaksi menjadi laporan yang rapi.</p></div>
 <div class="skill"><h3>Arsip dokumen</h3><p>Penamaan, pengelompokan, dan pencarian berkas kembali.</p></div>
-<div class="skill"><h3>Administrasi</h3><p>Surat, data mahasiswa/unit, dan tindak lanjut berkas.</p></div>
+<div class="skill"><h3>Administrasi</h3><p>Surat, data mahasiswa/unit, dan tindak lanjut berkas.</p><div class="bar" style="--w:90%"><i></i></div></div>
 </div>
 </div></section>
 
