@@ -97,6 +97,21 @@ h1 em{font-style:normal;font-weight:700;color:var(--teal)}
 footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .hero-photo img{filter:sepia(.12) saturate(1.15)}
 .row .note{color:var(--accent)}
+
+/* wallet sertifikat */
+.wallet{position:relative;height:700px;margin-top:36px}
+.wcard{position:absolute;left:2%;right:2%;height:560px;border-radius:20px;padding:18px 22px;cursor:pointer;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease;box-shadow:0 -6px 24px rgba(42,36,28,.18);color:#fff8ec}
+.wcard:nth-child(1){top:0;background:#2456c8}.wcard:nth-child(2){top:56px;background:#d81f4b}
+.wcard:nth-child(3){top:112px;background:#0d7a63}.wcard:nth-child(4){top:168px;background:#e07b1f}
+.wcard .whead{display:flex;justify-content:space-between;gap:14px;align-items:center;font-family:var(--mono);font-size:13px}
+.wcard .whead b{background:rgba(0,0,0,.28);padding:5px 12px;border-radius:8px;font-family:var(--sans);font-size:16px}
+.wcard img{display:block;width:min(430px,100%);height:430px;object-fit:contain;margin:18px auto 0;background:#fffdf7;border-radius:10px;padding:8px}
+.wcard.active{transform:translateY(-150px);z-index:30;box-shadow:0 24px 54px rgba(42,36,28,.35)}
+.pocket{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(160deg,#2b2b2e,#171719);border-radius:26px;z-index:20;pointer-events:none;box-shadow:0 -14px 34px rgba(0,0,0,.28)}
+.pocket:before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,248,236,.35);border-radius:18px}
+.pocket .plabel{position:absolute;left:34px;bottom:30px;color:#fff8ec;font-size:30px;font-weight:600}
+.pocket .phint{position:absolute;right:34px;bottom:38px;color:rgba(255,248,236,.65);font-family:var(--mono);font-size:12px}
+@media(max-width:640px){.wallet{height:640px}.wcard{height:500px;padding:14px}.wcard img{height:360px}.wcard .whead b{font-size:13px}.pocket{height:290px}.pocket .plabel{font-size:24px;left:24px}.pocket .phint{display:none}}
 </style></head>
 <body>
 <div class="wrap">
@@ -158,11 +173,12 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <div><span class="no">b.</span><b>Pelatihan Perpajakan Brevet A&amp;B Terapan</b><span>Piranha Smart Center, 2026. Lulus dengan predikat Sangat Baik.</span></div>
 <div><span class="no">c.</span><b>Sertifikat Kompetensi Jasa Pengelola Keuangan</b><span>BNSP melalui LSP JPK Pratama, kualifikasi Pelaksana/Operasional, 2022.</span></div>
 </div>
-<div class="cert-grid">
-<figure><img src="sertifikat/ctt-atpi.jpg" alt="Sertifikat Kompetensi CTT ATPI, nomor disensor" loading="lazy"><figcaption>Sertifikat Kompetensi CTT, ATPI, 2026</figcaption></figure>
-<figure><img src="sertifikat/ctt-profesi.jpg" alt="Sertifikat sebutan profesi CTT, data pribadi disensor" loading="lazy"><figcaption>Sebutan Profesi CTT, ATPI, berlaku s.d. 2031</figcaption></figure>
-<figure><img src="sertifikat/brevet-ab.jpg" alt="Sertifikat Brevet A dan B Terapan, nomor disensor" loading="lazy"><figcaption>Brevet A&amp;B Terapan, Piranha Smart Center, 2026</figcaption></figure>
-<figure><img src="sertifikat/bnsp-keuangan.jpg" alt="Sertifikat Kompetensi BNSP Jasa Pengelola Keuangan, nomor disensor" loading="lazy"><figcaption>Kompetensi Jasa Pengelola Keuangan, BNSP, 2022</figcaption></figure>
+<div class="wallet" id="wallet">
+<div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat CTT ATPI"><div class="whead"><b>Certified Tax Technician</b><span>SERTIFIKAT</span></div><img src="sertifikat/ctt-atpi.jpg" alt="Sertifikat Kompetensi CTT ATPI, nomor disensor" loading="lazy"></div>
+<div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat sebutan profesi CTT"><div class="whead"><b>Sebutan Profesi CTT</b><span>ATPI, 2031</span></div><img src="sertifikat/ctt-profesi.jpg" alt="Sertifikat sebutan profesi CTT, data pribadi disensor" loading="lazy"></div>
+<div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat Brevet A dan B"><div class="whead"><b>Brevet A&amp;B Terapan</b><span>PAJAK</span></div><img src="sertifikat/brevet-ab.jpg" alt="Sertifikat Brevet A dan B Terapan, nomor disensor" loading="lazy"></div>
+<div class="wcard" tabindex="0" role="button" aria-label="Lihat sertifikat BNSP"><div class="whead"><b>Jasa Pengelola Keuangan</b><span>BNSP</span></div><img src="sertifikat/bnsp-keuangan.jpg" alt="Sertifikat Kompetensi BNSP, nomor disensor" loading="lazy"></div>
+<div class="pocket"><span class="plabel">Sertifikat</span><span class="phint">klik kartunya</span></div>
 </div>
 <p class="note">Nomor sertifikat dan data pribadi disensor pada gambar. Dokumen asli tersedia saat proses rekrutmen.</p>
 </section>
@@ -208,5 +224,8 @@ function type(){if(li>=lines.length)return;const line=lines[li];
 if(ch<=line.length){tw.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+line.slice(0,ch)+'▌';ch++;setTimeout(type,30)}
 else{li++;ch=0;setTimeout(type,240)}}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){type();o.disconnect()}}).observe(tw);
+</script>
+<script>
+document.querySelectorAll('.wcard').forEach(c=>{const t=()=>{const was=c.classList.contains('active');document.querySelectorAll('.wcard').forEach(x=>x.classList.remove('active'));if(!was)c.classList.add('active')};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 </script>
 </body></html>
