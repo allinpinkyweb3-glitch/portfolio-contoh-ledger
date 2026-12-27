@@ -251,6 +251,19 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 .farrow{position:absolute;right:24px;bottom:22px;font-size:22px;color:#7a5600;transition:transform .5s ease}
 .folder[data-step="3"] .farrow{transform:rotate(180deg)}
 @media(max-width:640px){.fpaper{margin:0 6px;padding-left:18px;padding-right:18px}.fpaper.peek{max-height:132px}}
+
+/* folder perbaikan */
+.fback{background:linear-gradient(#f3c94e,#e8b73a)}
+.fback:before{background:#f3c94e}
+.ffront{background:linear-gradient(#f7cf55,#efb93e);clip-path:none;border-radius:16px;margin-top:-6px}
+.fpaper.peek{max-height:168px}
+.fdots{display:flex;gap:7px;margin-top:12px}
+.fdots i{width:9px;height:9px;border-radius:50%;border:2px solid #7a5600;display:block}
+.fdots i.on{background:#7a5600}
+.farrow{font-size:30px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.folder[data-step="3"] .farrow{animation:none;transform:rotate(180deg)}
+@media(max-width:640px){.fpaper.peek{max-height:190px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -285,7 +298,7 @@ footer{background:linear-gradient(135deg,var(--dark),var(--deep2))}
 <article class="fpaper"><div class="when">Okt – Des 2023</div><h3>Staf Administrasi, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3><p>Membantu pencatatan transaksi dan pengarsipan bukti keuangan, serta penyusunan laporan keuangan bulanan dan rekonsiliasi bank.</p></article>
 <article class="fpaper"><div class="when">2023 – sekarang</div><h3>Pengalaman Organisasi</h3><p>Divisi Rumah Tangga Majelis Pengajian Difabel, Semarang (Maret 2024 – sekarang): koordinasi teknis persiapan kegiatan dan membantu sebagai penerjemah bahasa isyarat. Administrasi Center of Al Inaaroh Future Studies, Batang (Agustus – Oktober 2023): mengelola database anggota, surat-menyurat, arsip dokumen, dan anggaran kegiatan.</p><div class="note">Teliti di angka, hadir juga untuk orang.</div></article>
 </div></div>
-<div class="ffront"><b>ARSIP PENGALAMAN</b><span>Staf Keuangan UNISSULA, 2023 – sekarang</span><span class="farrow">⌄</span></div>
+<div class="ffront"><b>ARSIP PENGALAMAN</b><span>Staf Keuangan UNISSULA, 2023 – sekarang</span><span class="fdots"><i></i><i></i><i></i></span><span class="farrow">⌄</span></div>
 </div>
 </section>
 
@@ -389,7 +402,7 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tick();o.disconnect()
 </script>
 <script>
 (function(){const f=document.getElementById('folder');if(!f)return;const papers=[...f.querySelectorAll('.fpaper')];let step=0;
-function go(){step=step>=3?0:step+1;f.dataset.step=step;papers.forEach((p,i)=>{p.classList.toggle('open',i<step);p.classList.toggle('peek',step===0&&i===0)})}
+function go(){step=step>=3?0:step+1;f.dataset.step=step;papers.forEach((p,i)=>{p.classList.toggle('open',i<step);p.classList.toggle('peek',step===0&&i===0)});f.querySelectorAll('.fdots i').forEach((d,i)=>d.classList.toggle('on',i<step));if(step===0)f.scrollIntoView({behavior:'smooth',block:'start'})}
 f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});})();
 </script>
 </body></html>
