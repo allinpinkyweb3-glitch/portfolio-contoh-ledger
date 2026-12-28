@@ -335,6 +335,35 @@ html,body{overflow-x:hidden}.sec-head h2{min-width:0;overflow-wrap:break-word}
 .dok-dots i{width:26px;height:5px;border-radius:99px;background:#cbbd9d;transition:all .35s ease}
 .dok-dots i.on{background:#0d7a63;width:42px}
 @media(prefers-reduced-motion:reduce){#dokumentasi{animation:none}.dok-card,.dok-card img{transition:none}}
+
+/* Mono modern hidup */
+:root{--paper:#f6f3ec;--ink:#181612;--line:#d8d2c4}
+body{background:#f6f3ec;color:#181612}
+body:before{content:"";position:fixed;inset:-60px;background:repeating-linear-gradient(0deg,transparent 0 43px,rgba(24,22,18,.055) 43px 44px),repeating-linear-gradient(90deg,transparent 0 43px,rgba(24,22,18,.045) 43px 44px);animation:gridDrift 12s linear infinite;pointer-events:none;z-index:-1}
+@keyframes gridDrift{to{transform:translate(44px,44px)}}
+.topbar,.sec-no,.when,.dok-hint{font-family:var(--mono)}
+h1 em,h2 .soft{color:#0d7a63}
+.mono-hero{margin:34px 0 0;border-top:2px solid #181612;padding-top:28px}
+.mono-hero h1{margin:0}
+.mono-line{height:5px;width:180px;background:#0d7a63;margin:22px 0;animation:lineMove 5s ease-in-out infinite alternate}
+@keyframes lineMove{from{width:120px}to{width:min(420px,72vw)}}
+.mono-lede{font-family:var(--mono);font-size:15px;color:#5a564e;margin:0 0 26px}
+.mono-card{background:#fff;border:2px solid #181612;border-radius:8px;padding:14px;box-shadow:8px 8px 0 #181612;transition:transform .35s cubic-bezier(.23,1,.32,1);animation:panelRise .9s cubic-bezier(.23,1,.32,1) both}
+@keyframes panelRise{from{opacity:0;transform:translateY(70px) scale(.97)}to{opacity:1;transform:none}}
+.mono-card .ph{overflow:hidden;position:relative}
+.mono-card img{display:block;width:100%;aspect-ratio:1130/842;object-fit:cover;filter:grayscale(1);transition:filter .8s ease,transform 8s ease}
+.mono-card:hover img,.mono-card:focus-within img,.mono-card.color img{filter:grayscale(0);transform:scale(1.05)}
+.mono-card h2{font-family:var(--mono);font-size:clamp(18px,3vw,24px);letter-spacing:.02em;margin:18px 4px 6px;text-transform:uppercase}
+.mono-facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);color:#5a564e;margin:0 4px 6px}
+.ticker{border-top:1px solid #181612;border-bottom:1px solid #181612}
+#dokumentasi{background:#ece8dd;animation:none;border:1px solid #d8d2c4}
+.dok-card{background:#fff;border:1px solid #181612;border-radius:8px;box-shadow:5px 5px 0 rgba(24,22,18,.85)}
+.dok-card img{filter:grayscale(1);transition:filter .7s ease,transform 6s ease}
+.dok-card.dok-active img{filter:grayscale(0)}
+.dok-dots i{background:#c9c2b2}.dok-dots i.on{background:#0d7a63}
+.wallet .wcard img,.gallery img{filter:grayscale(.85)}
+.wallet .wcard:hover img{filter:grayscale(0)}
+@media(prefers-reduced-motion:reduce){body:before,.mono-line,.mono-card{animation:none}.mono-card img,.dok-card img{transition:none}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
@@ -342,27 +371,17 @@ html,body{overflow-x:hidden}.sec-head h2{min-width:0;overflow-wrap:break-word}
 <nav><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#sertifikat">Sertifikat</a><a href="#publikasi">Publikasi</a><a href="#kontak">Kontak</a></nav></div>
 
 <header class="hero">
-<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-<path fill="none" stroke="#175e50" stroke-width="3" opacity=".75"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="M0,70 C240,120 420,20 720,65 C1020,110 1220,25 1440,70;M0,55 C260,105 460,40 760,85 C1060,125 1240,45 1440,55;M0,70 C240,120 420,20 720,65 C1020,110 1220,25 1440,70"/></path>
-<path fill="none" stroke="#8a4b1f" stroke-width="2" opacity=".55"><animate attributeName="d" dur="17s" repeatCount="indefinite" values="M0,92 C300,135 560,55 900,95 C1180,128 1320,70 1440,92;M0,80 C320,120 600,75 940,110 C1200,140 1340,85 1440,80;M0,92 C300,135 560,55 900,95 C1180,128 1320,70 1440,92"/></path>
-</svg>
+<div class="mono-hero">
 <h1><span class="w" style="animation-delay:.05s">Akuntansi</span> <span class="w" style="animation-delay:.18s">rapi,</span><br><em><span class="w" style="animation-delay:.34s">pajak</span> <span class="w" style="animation-delay:.47s">beres.</span></em></h1>
-<div class="hero-grid">
-<p class="lede">Saya <strong>Nafila Firda Dhiyaulhaq</strong>, staf keuangan dan akuntansi <strong><span class="count" data-to="3" data-suffix=" tahun lebih">3 tahun lebih</span></strong>. Lulusan <strong>S1 Akuntansi Syariah, IPK <span class="count" data-to="3.74" data-dec="2">3,74</span></strong>, bersertifikasi <strong>Brevet A&amp;B dan CTT</strong>. Teliti, analitis, akurat.</p>
-<div class="facts">
-<div><span>Pendidikan</span><b>S1 Akuntansi Syariah</b></div>
-<div><span>Pengalaman</span><b>3 tahun lebih, keuangan kampus</b></div>
-<div><span>Alat kerja</span><b>Microsoft Excel</b></div>
-<div><span>Sertifikat</span><b>Brevet A&amp;B, CTT</b></div>
-<div><span>Fokus</span><b>Laporan &amp; arsip dokumen</b></div>
+<div class="mono-line"></div>
+<p class="mono-lede">NAFILA FIRDA DHIYAULHAQ — STAF KEUANGAN DAN AKUNTANSI</p>
+<div class="mono-card" id="monoCard" tabindex="0" aria-label="Sentuh foto Nafila untuk melihat warnanya">
+<div class="ph"><img src="assets/foto-nafila-original.jpg" alt="Nafila Firda Dhiyaulhaq berhijab putih dan berbaju cokelat"></div>
+<h2>Staf Keuangan — UNISSULA</h2>
+<div class="mono-facts"><span>IPK 3,74</span><span>BREVET A&amp;B</span><span>CTT</span></div>
 </div>
 </div>
-<div class="peek-hero" id="peekHero" tabindex="0" role="button" aria-label="Sentuh untuk melihat foto Nafila mengintip naik" aria-pressed="false">
-<div class="peek-back"><small>PENGALAMAN</small><h2>Staf Keuangan UNISSULA</h2><p>Pencatatan, laporan keuangan, rekonsiliasi, dan anggaran tahunan.</p></div>
-<span class="peek-hint">sentuh fotonya ↑</span>
-<img class="peek-photo" src="assets/foto-nafila-utama.jpg" alt="Nafila Firda Dhiyaulhaq berhijab putih dan berbaju cokelat">
-<div class="peek-fact"><b>IPK 3,74 &nbsp;·&nbsp; Brevet A&amp;B &nbsp;·&nbsp; CTT</b><p>Neraca, arus kas, rekonsiliasi, PPN, PPh 21/23, Excel Pivot.</p></div>
-</div><div class="ticker"><div>neraca &nbsp;·&nbsp; laba rugi &nbsp;·&nbsp; arus kas &nbsp;·&nbsp; rekonsiliasi &nbsp;·&nbsp; PPN &nbsp;·&nbsp; PPh 21/23 &nbsp;·&nbsp; Brevet A&amp;B &nbsp;·&nbsp; CTT &nbsp;·&nbsp; Excel Pivot &nbsp;·&nbsp; VLOOKUP &nbsp;·&nbsp; SUMIFS &nbsp;·&nbsp; neraca &nbsp;·&nbsp; laba rugi &nbsp;·&nbsp; arus kas &nbsp;·&nbsp; rekonsiliasi &nbsp;·&nbsp; PPN &nbsp;·&nbsp; PPh 21/23 &nbsp;·&nbsp; Brevet A&amp;B &nbsp;·&nbsp; CTT &nbsp;·&nbsp; Excel Pivot &nbsp;·&nbsp; VLOOKUP &nbsp;·&nbsp; SUMIFS &nbsp;·&nbsp;</div></div>
+<div class="ticker"><div>NERACA — LABA RUGI — ARUS KAS — REKONSILIASI — PPN — PPH 21/23 — BREVET A&amp;B — CTT — EXCEL PIVOT — VLOOKUP — SUMIFS — NERACA — LABA RUGI — ARUS KAS — REKONSILIASI — PPN — PPH 21/23 — BREVET A&amp;B — CTT — EXCEL PIVOT — VLOOKUP — SUMIFS — </div></div>
 </header>
 
 <main>
@@ -506,5 +525,12 @@ track.addEventListener('pointerdown',function(){paused=true;clearInterval(timer)
 track.addEventListener('pointerup',function(){setTimeout(function(){paused=false;auto()},5000)});
 var st;track.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var best=0,bd=1e9;cards.forEach(function(c,k){var d=Math.abs(c.offsetLeft-track.scrollLeft-track.offsetLeft);if(d<bd){bd=d;best=k}});idx=best;cards.forEach(function(c,k){c.classList.toggle('dok-active',k===idx)});dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});if(hint)hint.textContent=(idx+1)+' / '+cards.length+' · geser →'},140)});
 go(0);auto();
+})();
+</script><script>
+(function(){var c=document.getElementById('monoCard');if(!c)return;var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+c.addEventListener('pointerdown',function(){c.classList.toggle('color')});
+c.addEventListener('pointermove',function(e){if(reduce)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform='perspective(950px) rotateY('+((x-.5)*6)+'deg) rotateX('+((.5-y)*5)+'deg)'});
+c.addEventListener('pointerleave',function(){c.style.transform=''});
+setTimeout(function(){c.classList.add('color')},2600);
 })();
 </script></body></html>
