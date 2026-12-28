@@ -323,6 +323,18 @@ html,body{overflow-x:hidden}.sec-head h2{min-width:0;overflow-wrap:break-word}
 .dok-card{flex:0 0 min(86vw,620px);scroll-snap-align:center;background:#fffdf7;border:1px solid #e3d9c4;border-radius:24px;padding:14px;box-shadow:0 14px 34px rgba(60,45,20,.10)}
 .dok-card img{display:block;width:100%;height:min(52vw,380px);object-fit:cover;border-radius:16px}
 .dok-hint{font-family:var(--mono);font-size:13px;color:#8a4b1f;margin:2px 0 0}
+
+/* Dokumentasi hidup */
+#dokumentasi{position:relative;overflow:hidden;border-radius:28px;padding:28px 22px;background:linear-gradient(120deg,#f6ecd8,#dcefe4,#f7dfc2,#e8f2e4);background-size:280% 280%;animation:dokGrad 14s ease infinite}
+@keyframes dokGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.dok-card{transition:transform .45s ease,box-shadow .45s ease;transform:perspective(900px) rotateY(7deg) scale(.96);opacity:.72}
+.dok-card.dok-active{transform:perspective(900px) rotateY(0) scale(1);opacity:1;box-shadow:0 22px 44px rgba(60,45,20,.18)}
+.dok-card img{transition:transform 6s ease}
+.dok-card.dok-active img{transform:scale(1.06)}
+.dok-dots{display:flex;gap:8px;margin-top:4px}
+.dok-dots i{width:26px;height:5px;border-radius:99px;background:#cbbd9d;transition:all .35s ease}
+.dok-dots i.on{background:#0d7a63;width:42px}
+@media(prefers-reduced-motion:reduce){#dokumentasi{animation:none}.dok-card,.dok-card img{transition:none}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
@@ -438,7 +450,7 @@ html,body{overflow-x:hidden}.sec-head h2{min-width:0;overflow-wrap:break-word}
 <div class="dok-card"><img src="assets/dokumentasi/dok-3.jpg" alt="Foto dokumentasi kegiatan 3" loading="lazy"></div>
 <div class="dok-card"><img src="assets/dokumentasi/dok-4.jpg" alt="Foto dokumentasi kegiatan 4" loading="lazy"></div>
 </div>
-<p class="dok-hint">1 / 4 · geser →</p>
+<p class="dok-hint" id="dokHint">1 / 4 · geser →</p><div class="dok-dots" id="dokDots"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
 
 <section id="kontak" class="reveal contact">
@@ -486,4 +498,13 @@ addEventListener('scroll',()=>{const h=document.documentElement;document.getElem
 <script>
 (function(){var el=document.getElementById('peekHero');if(!el)return;function toggle(){var on=el.classList.toggle('peek-on');el.setAttribute('aria-pressed',on?'true':'false');}el.addEventListener('click',toggle);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});})();
 </script>
-</body></html>
+<script>
+(function(){var track=document.querySelector('.dok-track');if(!track)return;var cards=[].slice.call(track.children),hint=document.getElementById('dokHint'),dots=[].slice.call(document.querySelectorAll('#dokDots i')),idx=0,timer=null,paused=false;
+function go(i){idx=(i+cards.length)%cards.length;cards.forEach(function(c,k){c.classList.toggle('dok-active',k===idx)});dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});if(hint)hint.textContent=(idx+1)+' / '+cards.length+' · geser →';track.scrollTo({left:cards[idx].offsetLeft-track.offsetLeft-8,behavior:'smooth'})}
+function auto(){clearInterval(timer);timer=setInterval(function(){if(!paused&&!document.hidden)go(idx+1)},4200)}
+track.addEventListener('pointerdown',function(){paused=true;clearInterval(timer)});
+track.addEventListener('pointerup',function(){setTimeout(function(){paused=false;auto()},5000)});
+var st;track.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var best=0,bd=1e9;cards.forEach(function(c,k){var d=Math.abs(c.offsetLeft-track.scrollLeft-track.offsetLeft);if(d<bd){bd=d;best=k}});idx=best;cards.forEach(function(c,k){c.classList.toggle('dok-active',k===idx)});dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});if(hint)hint.textContent=(idx+1)+' / '+cards.length+' · geser →'},140)});
+go(0);auto();
+})();
+</script></body></html>
