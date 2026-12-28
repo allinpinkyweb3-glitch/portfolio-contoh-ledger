@@ -335,6 +335,25 @@ html,body{overflow-x:hidden}.sec-head h2{min-width:0;overflow-wrap:break-word}
 .dok-dots i{width:26px;height:5px;border-radius:99px;background:#cbbd9d;transition:all .35s ease}
 .dok-dots i.on{background:#0d7a63;width:42px}
 @media(prefers-reduced-motion:reduce){#dokumentasi{animation:none}.dok-card,.dok-card img{transition:none}}
+
+/* Hero hidup v2 */
+.hero-v2{margin:34px 0 0;position:relative;overflow:hidden;border-radius:30px;padding:42px 30px 34px;color:#fffdf7;background:linear-gradient(120deg,#123c32,#1b7a5f,#c98a4b,#175e50);background-size:280% 280%;animation:dokGrad 16s ease infinite}
+.hero-v2:before{content:"";position:absolute;inset:-60px;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.07) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.06) 47px 48px);animation:gridDrift 9s linear infinite;pointer-events:none}
+@keyframes gridDrift{to{transform:translate(48px,48px)}}
+.hero-v2 h1{position:relative;color:#fffdf7;margin:0}
+.hero-v2 h1 em{color:#ffd65c}
+.hero-v2 .lede{position:relative;color:#fff3da;max-width:620px;margin:18px 0 28px}
+.hero-panel{position:relative;background:#fffdf7;color:#2a241c;border:3px solid #ffd65c;border-radius:28px;padding:14px;box-shadow:0 26px 54px rgba(10,35,28,.34);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.23,1,.32,1);animation:panelRise .9s cubic-bezier(.23,1,.32,1) both}
+@keyframes panelRise{from{opacity:0;transform:translateY(90px) scale(.96)}to{opacity:1;transform:none}}
+.hero-panel .ph{overflow:hidden;border-radius:20px;position:relative}
+.hero-panel img{display:block;width:100%;aspect-ratio:1130/842;object-fit:cover;animation:kenBurns 16s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-panel .spot{position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,40%),rgba(255,240,200,.34),transparent 65%);pointer-events:none}
+.hero-panel h2{font-family:var(--serif);font-size:clamp(24px,4vw,34px);margin:18px 8px 4px}
+.hero-panel p{margin:0 8px 6px;color:#6b5f4c}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:10px 8px 6px;color:#0d7a63;font-weight:700}
+@media(max-width:820px){.hero-v2{padding:30px 18px 22px}.hero-v2 h1{font-size:clamp(42px,12vw,60px)}}
+@media(prefers-reduced-motion:reduce){.hero-v2,.hero-v2:before,.hero-panel,.hero-panel img{animation:none}.hero-panel{transition:none}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
@@ -342,27 +361,16 @@ html,body{overflow-x:hidden}.sec-head h2{min-width:0;overflow-wrap:break-word}
 <nav><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#sertifikat">Sertifikat</a><a href="#publikasi">Publikasi</a><a href="#kontak">Kontak</a></nav></div>
 
 <header class="hero">
-<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-<path fill="none" stroke="#175e50" stroke-width="3" opacity=".75"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="M0,70 C240,120 420,20 720,65 C1020,110 1220,25 1440,70;M0,55 C260,105 460,40 760,85 C1060,125 1240,45 1440,55;M0,70 C240,120 420,20 720,65 C1020,110 1220,25 1440,70"/></path>
-<path fill="none" stroke="#8a4b1f" stroke-width="2" opacity=".55"><animate attributeName="d" dur="17s" repeatCount="indefinite" values="M0,92 C300,135 560,55 900,95 C1180,128 1320,70 1440,92;M0,80 C320,120 600,75 940,110 C1200,140 1340,85 1440,80;M0,92 C300,135 560,55 900,95 C1180,128 1320,70 1440,92"/></path>
-</svg>
+<div class="hero-v2" id="heroV2">
 <h1><span class="w" style="animation-delay:.05s">Akuntansi</span> <span class="w" style="animation-delay:.18s">rapi,</span><br><em><span class="w" style="animation-delay:.34s">pajak</span> <span class="w" style="animation-delay:.47s">beres.</span></em></h1>
-<div class="hero-grid">
-<p class="lede">Saya <strong>Nafila Firda Dhiyaulhaq</strong>, staf keuangan dan akuntansi <strong><span class="count" data-to="3" data-suffix=" tahun lebih">3 tahun lebih</span></strong>. Lulusan <strong>S1 Akuntansi Syariah, IPK <span class="count" data-to="3.74" data-dec="2">3,74</span></strong>, bersertifikasi <strong>Brevet A&amp;B dan CTT</strong>. Teliti, analitis, akurat.</p>
-<div class="facts">
-<div><span>Pendidikan</span><b>S1 Akuntansi Syariah</b></div>
-<div><span>Pengalaman</span><b>3 tahun lebih, keuangan kampus</b></div>
-<div><span>Alat kerja</span><b>Microsoft Excel</b></div>
-<div><span>Sertifikat</span><b>Brevet A&amp;B, CTT</b></div>
-<div><span>Fokus</span><b>Laporan &amp; arsip dokumen</b></div>
+<p class="lede">Staf keuangan dan akuntansi, bersertifikasi pajak.</p>
+<div class="hero-panel" id="heroPanel">
+<div class="ph"><img src="assets/foto-nafila-original.jpg" alt="Nafila Firda Dhiyaulhaq berhijab putih dan berbaju cokelat"><span class="spot"></span></div>
+<h2>Nafila Firda Dhiyaulhaq</h2>
+<p>Staf Keuangan UNISSULA</p>
+<div class="hero-facts"><span>IPK 3,74</span><span>Brevet A&amp;B</span><span>CTT</span></div>
 </div>
 </div>
-<div class="peek-hero" id="peekHero" tabindex="0" role="button" aria-label="Sentuh untuk melihat foto Nafila mengintip naik" aria-pressed="false">
-<div class="peek-back"><small>PENGALAMAN</small><h2>Staf Keuangan UNISSULA</h2><p>Pencatatan, laporan keuangan, rekonsiliasi, dan anggaran tahunan.</p></div>
-<span class="peek-hint">sentuh fotonya ↑</span>
-<img class="peek-photo" src="assets/foto-nafila-utama.jpg" alt="Nafila Firda Dhiyaulhaq berhijab putih dan berbaju cokelat">
-<div class="peek-fact"><b>IPK 3,74 &nbsp;·&nbsp; Brevet A&amp;B &nbsp;·&nbsp; CTT</b><p>Neraca, arus kas, rekonsiliasi, PPN, PPh 21/23, Excel Pivot.</p></div>
-</div><div class="ticker"><div>neraca &nbsp;·&nbsp; laba rugi &nbsp;·&nbsp; arus kas &nbsp;·&nbsp; rekonsiliasi &nbsp;·&nbsp; PPN &nbsp;·&nbsp; PPh 21/23 &nbsp;·&nbsp; Brevet A&amp;B &nbsp;·&nbsp; CTT &nbsp;·&nbsp; Excel Pivot &nbsp;·&nbsp; VLOOKUP &nbsp;·&nbsp; SUMIFS &nbsp;·&nbsp; neraca &nbsp;·&nbsp; laba rugi &nbsp;·&nbsp; arus kas &nbsp;·&nbsp; rekonsiliasi &nbsp;·&nbsp; PPN &nbsp;·&nbsp; PPh 21/23 &nbsp;·&nbsp; Brevet A&amp;B &nbsp;·&nbsp; CTT &nbsp;·&nbsp; Excel Pivot &nbsp;·&nbsp; VLOOKUP &nbsp;·&nbsp; SUMIFS &nbsp;·&nbsp;</div></div>
 </header>
 
 <main>
@@ -506,5 +514,10 @@ track.addEventListener('pointerdown',function(){paused=true;clearInterval(timer)
 track.addEventListener('pointerup',function(){setTimeout(function(){paused=false;auto()},5000)});
 var st;track.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var best=0,bd=1e9;cards.forEach(function(c,k){var d=Math.abs(c.offsetLeft-track.scrollLeft-track.offsetLeft);if(d<bd){bd=d;best=k}});idx=best;cards.forEach(function(c,k){c.classList.toggle('dok-active',k===idx)});dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});if(hint)hint.textContent=(idx+1)+' / '+cards.length+' · geser →'},140)});
 go(0);auto();
+})();
+</script><script>
+(function(){var panel=document.getElementById('heroPanel');if(!panel)return;var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+panel.addEventListener('pointermove',function(e){var r=panel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;panel.style.setProperty('--mx',(x*100)+'%');panel.style.setProperty('--my',(y*100)+'%');if(!reduce)panel.style.transform='perspective(950px) rotateY('+((x-.5)*7)+'deg) rotateX('+((.5-y)*6)+'deg)'});
+panel.addEventListener('pointerleave',function(){panel.style.transform=''});
 })();
 </script></body></html>
