@@ -572,6 +572,12 @@ footer{background:#93a7e8!important}
 .fpaper:after{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:16px;height:16px;border:3px solid #b08d57;border-radius:50%;background:#fffdf8}
 @keyframes hangSwing{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 .fpaper.open{animation:flip360 1s var(--ease)}
+
+/* hanging maksimal */
+.fpapers{display:flex!important;position:relative!important;height:auto!important;overflow-x:auto!important;overflow-y:visible;padding:76px 8vw 34px;gap:30px;scroll-snap-type:x mandatory}
+.fpaper{position:relative!important;left:auto!important;top:auto!important;flex:0 0 min(320px,80vw)!important;width:min(320px,80vw)!important;margin:0!important;scroll-snap-align:center;transform-origin:50% -58px;animation:hangSwing 4.6s cubic-bezier(.77,0,.175,1) infinite alternate}
+.fpaper:before{top:-62px;height:62px}
+@media(prefers-reduced-motion:reduce){.fpaper{animation:none}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
