@@ -546,6 +546,10 @@ footer{background:#93a7e8!important}
 .fpaper.open{max-height:760px;background:#fffdf8}
 .fpaper p,.fpaper .note{display:none}
 .fpaper.open p,.fpaper.open .note{display:block}
+
+/* file putar 360 */
+.fpaper{transition:transform .9s var(--ease),max-height .7s var(--ease);transform-style:preserve-3d}
+.fpaper.open{transform:rotateY(360deg)}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
