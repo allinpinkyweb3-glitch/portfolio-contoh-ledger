@@ -427,6 +427,23 @@ section.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .dok-card:after{display:none}
 .dok-dots,.dok-hint{display:none}
 @media(max-width:640px){.dok-track{grid-template-columns:1fr 1fr}.dok-card:nth-child(1){grid-column:1/-1}}
+
+/* dokumentasi hidup */
+.dok-card{animation:dokIn .9s var(--ease) both}
+.dok-card:nth-child(2){animation-delay:.15s}.dok-card:nth-child(3){animation-delay:.3s}.dok-card:nth-child(4){animation-delay:.45s}
+@keyframes dokIn{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+.dok-card img{animation:dokZoom 9s ease-in-out infinite alternate}
+@keyframes dokZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.dok-card,.dok-card img{animation:none}}
+
+/* dokumentasi gantungan */
+.dok-card{transform-origin:top center;animation:dokSwing 5s ease-in-out infinite alternate;overflow:visible;background:#fff;padding:10px 10px 34px;box-shadow:0 16px 36px rgba(60,50,35,.18)}
+.dok-card:before{content:"";position:absolute;top:-34px;left:50%;width:2px;height:34px;background:#8a7a63}
+.dok-card:after{content:"";display:block;position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:14px;height:14px;border:3px solid #b08d57;border-radius:50%;background:transparent}
+.dok-card:nth-child(2){animation-delay:.7s}.dok-card:nth-child(3){animation-delay:1.3s}.dok-card:nth-child(4){animation-delay:.4s}
+@keyframes dokSwing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.dok-track{padding-top:42px}
+@media(prefers-reduced-motion:reduce){.dok-card{animation:none}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
