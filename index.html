@@ -480,6 +480,14 @@ section.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
 #kontak a.big{font-size:clamp(18px,5vw,34px);word-break:break-all}
 footer{background:#93a7e8!important;color:#fff!important}
 .dok-track{padding-top:28px;min-height:300px}
+
+/* dokumentasi terselip biru */
+#dokumentasi{background:#93a7e8;padding:0 18px;margin:0;border-radius:28px 28px 0 0}
+#dokumentasi .sec-head{display:none}
+.dok-track{min-height:190px;padding:0;align-items:flex-end}
+.dok-card{padding:0;background:none;box-shadow:0 14px 30px rgba(40,50,90,.28);cursor:pointer;transition:transform .5s var(--ease)}
+.dok-card img{border-radius:12px}
+.dok-card.pop{transform:translateY(-72px) rotate(0deg) scale(1.08)!important;z-index:9!important}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
@@ -572,7 +580,7 @@ footer{background:#93a7e8!important;color:#fff!important}
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
+document.querySelectorAll('.dok-card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.dok-card').forEach(x=>x.classList.remove('pop'));c.classList.toggle('pop')});</script>
 <script>
 document.querySelectorAll('.wcard').forEach(c=>{const t=()=>{const was=c.classList.contains('active');document.querySelectorAll('.wcard').forEach(x=>x.classList.remove('active'));document.getElementById('wallet').classList.toggle('has-active',!was);if(!was)c.classList.add('active')};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 </script>
