@@ -450,6 +450,10 @@ section.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .dok-card{flex:0 0 min(520px,78vw);scroll-snap-align:center;aspect-ratio:auto}
 .dok-card:nth-child(1),.dok-card:nth-child(4){grid-column:auto;grid-row:auto}
 .dok-dots,.dok-hint{display:flex}
+
+/* tali rantai halus */
+.dok-card:before{width:6px;height:44px;top:-44px;background:repeating-linear-gradient(0deg,#b08d57 0 4px,transparent 4px 8px);border-radius:3px}
+.dok-card:after{width:18px;height:18px;border-width:3px;top:-10px;background:#fffdf8}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
