@@ -347,6 +347,35 @@ body[data-scroll-bg="publikasi"]{background-color:#d5cdbb}
 body[data-scroll-bg="dokumentasi"]{background-color:#c9cfc0}
 body[data-scroll-bg="kontak"]{background-color:#93a894}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+
+/* transitions.dev free + modern polish 2026-12-29 */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{transition:background-color 1.1s ease}
+.topbar a{position:relative;padding:4px 0}
+.topbar a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.topbar a:hover:after,.topbar a:focus-visible:after{transform:scaleX(1)}
+h1,.lede,.facts div{animation:tRise .8s var(--ease) both}
+.lede{animation-delay:.12s}.facts div:nth-child(1){animation-delay:.18s}.facts div:nth-child(2){animation-delay:.26s}.facts div:nth-child(3){animation-delay:.34s}.facts div:nth-child(4){animation-delay:.42s}
+@keyframes tRise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+section.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.index div{transition:background .3s ease,padding-left .35s var(--ease)}
+.index div:hover{padding-left:16px}
+.folder,.wallet,.dok-card,.contact a.big{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.contact a.big:active{transform:scale(.985)}
+.dok-dots i{transition:width .4s var(--ease),background .4s ease}
+.dok-dots i.on{width:26px;border-radius:999px}
+#progress{transition:width .15s linear}
+.workflow-card{background:var(--card);border-radius:20px;padding:26px 22px;box-shadow:0 14px 34px var(--shadow);margin-top:36px}
+.workflow-card h3{margin:0 0 18px;font-size:20px}
+.workflow-line{display:flex;justify-content:space-between;position:relative;gap:4px}
+.workflow-line:before{content:"";position:absolute;left:4%;right:4%;top:9px;height:2px;background:var(--line)}
+.workflow-step{text-align:center;flex:1;position:relative;font-size:12px;color:var(--muted)}
+.workflow-step i{display:block;width:20px;height:20px;margin:0 auto 8px;border-radius:50%;background:var(--paper2);border:2px solid var(--line);transition:background .4s ease,transform .4s var(--ease)}
+.workflow-step.on{color:var(--ink);font-weight:700}
+.workflow-step.on i{background:var(--teal);transform:scale(1.25)}
+@media(max-width:640px){.workflow-step{font-size:10px}.workflow-card{padding:20px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
@@ -399,23 +428,9 @@ body[data-scroll-bg="kontak"]{background-color:#93a894}
 <div><span class="no">d.</span><b>Perpajakan</b><span>Brevet A&amp;B dan CTT: PPN, PPh 21/23, perhitungan serta administrasi perpajakan.</span></div>
 <div><span class="no">e.</span><b>Administrasi</b><span>Surat, data unit, dan tindak lanjut berkas sampai selesai.</span></div>
 </div>
-<div class="xl" id="xl">
-<div class="xl-title"><span class="xlogo">X</span><span>alur-pencatatan-harian.xlsx</span><span class="dots">— ▢ ✕</span></div>
-<div class="xl-ribbon"><span>File</span><b>Home</b><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span></div>
-<div class="xl-formula"><span class="cellref" id="xlref">A1</span><span class="fx">fx</span><span id="xlformula">=ALUR_PENCATATAN()</span></div>
-<div class="xl-grid"><table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
-<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
-<tbody id="xlbody">
-<tr><th>1</th><td>Dokumen masuk</td><td>Bukti transaksi dari unit</td><td class="st">menunggu</td><td>—</td></tr>
-<tr><th>2</th><td>Dicatat</td><td>Tanggal, keperluan, jumlah</td><td class="st">menunggu</td><td>—</td></tr>
-<tr><th>3</th><td>Diperiksa</td><td>Bukti pendukung dicocokkan</td><td class="st">menunggu</td><td>—</td></tr>
-<tr><th>4</th><td>Diarsipkan</td><td>Folder per bulan</td><td class="st">menunggu</td><td>—</td></tr>
-<tr><th>5</th><td>Direkap</td><td>Microsoft Excel, Pivot dan SUMIFS</td><td class="st">menunggu</td><td>—</td></tr>
-<tr><th>6</th><td>Dilaporkan</td><td>Siap ditelusuri kembali</td><td class="st">menunggu</td><td>—</td></tr>
-</tbody></table></div>
-<div class="xl-tabs"><span class="act">Alur Harian</span><span>Rekap</span><span>Arsip</span></div>
-<div class="xl-status"><span id="xlready">Ready</span><span>100%</span></div>
-</div>
+<div class="workflow-card"><h3>Alur kerja harian</h3><div class="workflow-line" id="workflowLine">
+<div class="workflow-step"><i></i>Dokumen masuk</div><div class="workflow-step"><i></i>Dicatat</div><div class="workflow-step"><i></i>Diperiksa</div><div class="workflow-step"><i></i>Diarsipkan</div><div class="workflow-step"><i></i>Direkap</div><div class="workflow-step"><i></i>Dilaporkan</div>
+</div></div>
 </section>
 
 <section id="sertifikat" class="reveal">
@@ -529,6 +544,14 @@ go(0);auto();
  },{rootMargin:'-42% 0px -42% 0px',threshold:0});
  Object.keys(map).forEach(function(id){var el=document.getElementById(id); if(el) obs.observe(el);});
  var hero=document.querySelector('.hero'); if(hero) obs.observe(hero);
+})();
+</script>
+
+<script>
+(function(){
+ var steps=document.querySelectorAll('.workflow-step'); if(!steps.length)return;
+ var i=0; function tick(){steps.forEach(function(el,k){el.classList.toggle('on',k===i)}); i=(i+1)%steps.length;}
+ tick(); setInterval(tick,1400);
 })();
 </script>
 </body></html>
