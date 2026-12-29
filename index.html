@@ -563,7 +563,16 @@ footer{background:#93a7e8!important}
 .fpaper.pos1{transform:translateX(62%) rotateY(-55deg) scale(.82);z-index:2;opacity:.75}
 .fpaper.pos2{transform:translateX(-62%) rotateY(55deg) scale(.82);z-index:1;opacity:.75}
 .fpaper.open{animation:none;max-height:760px}
-.fpaper,.fpaper.peek{background:linear-gradient(#ffd94d,#f6bd16)!important}.fpaper.open{background:#fffdf8!important}</style></head>
+.fpaper,.fpaper.peek{background:linear-gradient(#ffd94d,#f6bd16)!important}.fpaper.open{background:#fffdf8!important}
+/* hanging team file */
+.fpapers{display:flex;overflow-x:auto;height:auto;gap:28px;padding:70px 8vw 30px;perspective:1200px}
+.fpaper{position:relative;left:auto;top:auto;width:min(320px,80vw);margin:0;flex:0 0 min(320px,80vw);transform-origin:top center;animation:hangSwing 5s ease-in-out infinite alternate}
+.fpaper:nth-child(2){animation-delay:.7s}.fpaper:nth-child(3){animation-delay:1.3s}
+.fpaper:before{content:"";position:absolute;top:-58px;left:50%;width:2px;height:58px;background:#8a7a63;margin:0}
+.fpaper:after{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:16px;height:16px;border:3px solid #b08d57;border-radius:50%;background:#fffdf8}
+@keyframes hangSwing{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.fpaper.open{animation:flip360 1s var(--ease)}
+</style></head>
 <body><div id="progress"></div>
 <div class="wrap">
 <div class="topbar"><span>Nafila Firda Dhiyaulhaq, accounting &amp; tax</span>
