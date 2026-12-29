@@ -586,6 +586,20 @@ footer{background:#93a7e8!important}
 /* klip ikon */
 .fpaper:after{content:"";width:34px;height:34px;border:4px solid #6b7280;border-bottom:0;border-radius:18px 18px 0 0;background:transparent;top:-34px}
 .fpaper:before{width:3px;background:#6b7280}
+
+/* kembali file folder satu-satu */
+.fpapers{display:flex!important;position:relative!important;height:auto!important;overflow-x:auto!important;padding:34px 6px 18px;gap:20px}
+.fpaper{position:relative!important;flex:0 0 min(340px,82vw)!important;animation:none!important;transform:none!important}
+.fpaper:before,.fpaper:after{display:none!important}
+.fpaper.open{animation:none!important}
+
+/* satu folder asli */
+.fpapers{display:block!important;overflow:visible!important;padding:0!important}
+.fpaper{position:relative!important;flex:none!important;width:auto!important;margin:0 14px!important;background:#fffdf6!important;max-height:0!important;opacity:0!important;animation:none!important;transform:none!important;overflow:hidden!important}
+.fpaper.peek{max-height:230px!important;opacity:1!important}
+.fpaper.open{max-height:760px!important;opacity:1!important;background:#fffdf8!important}
+.fpaper p,.fpaper .note{display:block!important}
+.fpaper:before,.fpaper:after{display:none!important}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
