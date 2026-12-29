@@ -444,6 +444,12 @@ section.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
 @keyframes dokSwing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 .dok-track{padding-top:42px}
 @media(prefers-reduced-motion:reduce){.dok-card{animation:none}}
+
+/* dokumentasi gantungan kartu geser */
+.dok-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:34px;padding:56px 8vw 30px}
+.dok-card{flex:0 0 min(520px,78vw);scroll-snap-align:center;aspect-ratio:auto}
+.dok-card:nth-child(1),.dok-card:nth-child(4){grid-column:auto;grid-row:auto}
+.dok-dots,.dok-hint{display:flex}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
