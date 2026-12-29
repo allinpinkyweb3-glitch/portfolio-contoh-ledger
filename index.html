@@ -550,6 +550,11 @@ footer{background:#93a7e8!important}
 /* file putar 360 */
 .fpaper{transition:transform .9s var(--ease),max-height .7s var(--ease);transform-style:preserve-3d}
 .fpaper.open{transform:rotateY(360deg)}
+
+/* putar nyata */
+.fpapers{perspective:1200px}
+.fpaper.open{animation:flip360 1s var(--ease)}
+@keyframes flip360{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 </style></head>
 <body><div id="progress"></div>
 <div class="wrap">
@@ -642,7 +647,7 @@ footer{background:#93a7e8!important}
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('.dok-card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.dok-card').forEach(x=>x.classList.remove('pop'));c.classList.toggle('pop')});let dokI=0;const dokCards=[...document.querySelectorAll('.dok-card')];dokCards.forEach(c=>c.onclick=()=>{dokCards.forEach(x=>x.classList.remove('pop'));dokI=(dokI+1)%dokCards.length;dokCards[dokI].classList.add('pop')});document.querySelectorAll('.fpaper').forEach(c=>c.onclick=e=>{e.stopPropagation();c.classList.toggle('open')});</script>
+document.querySelectorAll('.dok-card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.dok-card').forEach(x=>x.classList.remove('pop'));c.classList.toggle('pop')});let dokI=0;const dokCards=[...document.querySelectorAll('.dok-card')];dokCards.forEach(c=>c.onclick=()=>{dokCards.forEach(x=>x.classList.remove('pop'));dokI=(dokI+1)%dokCards.length;dokCards[dokI].classList.add('pop')});document.querySelectorAll('.fpaper').forEach(c=>c.onclick=e=>{e.stopPropagation();c.classList.toggle('open')});document.querySelectorAll('.fpaper').forEach(c=>c.addEventListener('click',e=>{e.stopImmediatePropagation();const was=c.classList.contains('open');document.querySelectorAll('.fpaper').forEach(x=>x.classList.remove('open'));if(!was)c.classList.add('open')},true));</script>
 <script>
 document.querySelectorAll('.wcard').forEach(c=>{const t=()=>{const was=c.classList.contains('active');document.querySelectorAll('.wcard').forEach(x=>x.classList.remove('active'));document.getElementById('wallet').classList.toggle('has-active',!was);if(!was)c.classList.add('active')};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 </script>
