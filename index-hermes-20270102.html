@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nafila Firda Dhiyaulhaq, Accounting &amp; Tax</title>
+<meta name="description" content="Portofolio Nafila Firda Dhiyaulhaq: staf keuangan dan akuntansi, Brevet A&amp;B, Certified Tax Technician, laporan keuangan, rekonsiliasi, dan perpajakan.">
+<meta name="theme-color" content="#e8f4ff">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Warna: ganti palette cukup di blok ini ---------- */
+:root{
+  --langit:#e8f4ff;      /* latar atas */
+  --langit-2:#d3e9fd;    /* latar bawah */
+  --biru:#1d5fd1;        /* tautan, garis aktif */
+  --navy:#0f2a5c;        /* judul, kantong dompet */
+  --judul:#1e3a8a;       /* judul hero */
+  --marun:#802030;       /* aksen hero + tombol */
+  --teks:#1f2d47;
+  --redup:#475569;
+  --garis:rgba(15,42,92,.16);
+  --kaca:rgba(255,255,255,.58);
+  --kaca-tepi:rgba(255,255,255,.85);
+
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Public Sans',system-ui,sans-serif;
+  --halus:cubic-bezier(.22,1,.36,1);
+  --pegas:cubic-bezier(.34,1.5,.64,1);
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{--pegas:linear(0.0,0.098,0.312,0.55,0.76,0.916,1.016,1.067,1.083,1.077,1.06,1.04,1.022,1.008,0.999,0.995,0.993,0.993,0.995,0.996,0.998,0.999,1.0,1.0,1.001,1.001,1.0,1.0,1)}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--teks);background:var(--langit);font:400 17px/1.7 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--biru)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--biru);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1132px,100% - 48px);margin-inline:auto}
+h1,h2,h3{text-wrap:balance}
+
+/* ---------- Lembar utama, aurora, noise ---------- */
+.lembar{position:relative;z-index:1;isolation:isolate;overflow-x:clip;padding-bottom:96px;background:linear-gradient(180deg,var(--langit),#fff 45%,#eef6ff);
+  border-radius:0 0 40px 40px;box-shadow:0 18px 50px rgba(15,42,92,.2)}
+.latar{position:absolute;inset:0;z-index:-1;overflow:clip;border-radius:inherit;pointer-events:none}
+.aurora{position:sticky;top:0;height:100vh;overflow:hidden}
+.aurora i{position:absolute;width:75vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent)}
+.aurora i:nth-child(1){--a:#b9dcff;right:-22vmax;top:-22vmax}
+.aurora i:nth-child(2){--a:#cfe8f7;left:-30vmax;bottom:-18vmax}
+.aurora i:nth-child(3){--a:#f6dfe5;left:22%;top:30%;opacity:.7}
+.aurora::after{content:"";position:absolute;inset:0;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ikuti{position:fixed;left:-17px;top:-17px;z-index:70;width:34px;height:34px;border:1.5px solid var(--biru);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .25s,scale .35s var(--halus),background-color .25s}
+.ikuti.ada{opacity:.55}
+.ikuti.besar{scale:1.5;background:rgba(29,95,209,.12)}
+
+/* ---------- Navigasi kaca ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(238,247,255,.68);border-bottom:1px solid var(--kaca-tepi);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.nav .nama{font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap}
+.nav nav{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{position:relative;z-index:1;padding:10px 13px;font-size:15px;color:var(--teks);text-decoration:none;white-space:nowrap}
+.nav nav a[aria-current]{color:var(--navy);font-weight:600}
+.nav nav a:focus-visible{outline-offset:-3px}
+.penanda{position:absolute;left:0;top:4px;bottom:4px;width:1px;transform-origin:0 50%;border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 1px 5px rgba(15,42,92,.14);opacity:0}
+.penanda.siap{transition:translate .5s var(--pegas),width .35s var(--halus),opacity .2s}
+.maju{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--biru),var(--marun));transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;padding:56px 0 40px}
+.hero>div{min-width:0}
+.hero-teks{container-type:inline-size}
+h1{position:relative;width:max-content;margin:0;font:700 clamp(36px,15.2cqi,112px)/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap;cursor:default;user-select:none;-webkit-user-select:none}
+/* gradasi disambung dari huruf ke huruf, supaya tiap huruf bebas bergerak */
+h1 span{display:inline-block;padding:0 .05em;margin:0 -.05em;color:transparent;background:linear-gradient(90deg,var(--biru),var(--navy) 50%,var(--marun)) calc(var(--i)*100%/9) 0/1000% 100%;
+  -webkit-background-clip:text;background-clip:text;transition:translate .7s var(--pegas)}
+h1.ditarik span{transition:translate .18s ease-out}
+.hero p{max-width:33em;margin:28px 0 32px;font-size:19px}
+.tombol{display:inline-block;padding:14px 26px;border:0;border-radius:14px;background:var(--marun);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.potret{position:relative;width:min(430px,100%);margin-inline:auto;padding-bottom:34px}
+.potret img{position:relative;width:88%;height:auto;margin-inline:auto}
+.cairan{position:absolute;inset:0}
+.cairan i{position:absolute;border-radius:58% 42% 46% 54%/52% 46% 54% 48%}
+.cairan i:nth-child(1){inset:13% -7% 2% -9%;background:linear-gradient(165deg,#b5dbff,#6fb0f4)}
+.cairan i:nth-child(2){width:56%;aspect-ratio:1;right:-17%;top:4%;background:rgba(232,186,198,.55)}
+.cairan i:nth-child(3){width:50%;aspect-ratio:1.1;left:-22%;bottom:3%;background:rgba(150,200,250,.55)}
+.kini{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;border-radius:20px;line-height:1.45;color:var(--navy);
+  background:rgba(255,255,255,.78);border:1px solid var(--kaca-tepi);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.kini b{display:block}
+.kini span{font-size:15px}
+
+/* ---------- Kepala bagian ---------- */
+section{padding:76px 0 0}
+.kepala{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+.kepala span{font:500 20px/1 var(--serif);color:var(--biru);font-variant-numeric:lining-nums tabular-nums}
+h2{margin:0;font:500 clamp(32px,4.6vw,52px)/1.12 var(--serif);letter-spacing:-.015em;color:var(--navy)}
+h3{margin:0 0 10px;font-size:21px;line-height:1.35;color:var(--navy)}
+
+/* ---------- Daftar polos: Pengalaman, Keahlian ---------- */
+.daftar{margin:0;padding:0;list-style:none}
+.daftar>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--garis)}
+.daftar>li>*{min-width:0}
+.daftar time,.daftar .kapan{color:var(--redup);line-height:1.7}
+.daftar p{margin:0;max-width:68ch}
+.daftar ul{margin:0;padding-left:1.1em;max-width:68ch}
+.daftar ul li{padding-left:.2em;margin-bottom:6px}
+.daftar ul li::marker{color:var(--biru)}
+.daftar .hasil{margin-top:16px;color:var(--navy);font-weight:600}
+.daftar h4{margin:0;font-size:17px;color:var(--navy)}
+.daftar h4+.kapan{margin-bottom:4px;font-size:15px}
+.daftar p+h4{margin-top:18px}
+.hitung{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+.linimasa{position:relative;padding-left:34px}
+.linimasa::before,.linimasa .isi{content:"";position:absolute;left:6px;top:14px;bottom:0;width:2px;border-radius:2px;background:var(--garis)}
+.linimasa .isi{background:linear-gradient(var(--biru),var(--marun));transform-origin:50% 0}
+.linimasa>li:not(.isi){position:relative;padding:0 0 44px;border:0}
+.linimasa>li:last-child{padding-bottom:0}
+.linimasa>li:not(.isi)::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--biru)}
+.keahlian>li{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);padding:20px 0}
+.keahlian h3{margin:0}
+
+/* ---------- Dompet sertifikat ---------- */
+.dompet-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;align-items:start;overflow-anchor:none}
+.dompet-area p{margin:0 0 14px;max-width:36ch}
+.dompet-area .kecil{font-size:15px;color:var(--redup)}
+.dompet-lebar{container-type:inline-size}
+.dompet{--tab:60px;--lidah:28px;--kantong:140px;--dasar:calc(var(--lidah) + var(--kantong));--r:1.4146;isolation:isolate;
+  --gambar:calc((100cqw - 56px)*var(--r));--kartu:calc(var(--tab) + var(--gambar) + 12px);
+  position:relative;height:calc(var(--tab)*4 + var(--dasar));overflow:clip;border-radius:22px 22px 32px 32px;
+  transition:height .6s var(--halus)}
+.dompet.buka{height:calc(var(--kartu) + var(--tab)*3 + var(--dasar))}
+.kartu{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;position:absolute;inset:0 16px auto;z-index:1;height:calc(var(--kartu) + 44px);padding:0 12px;border:0;border-radius:20px;text-align:left;cursor:pointer;color:#fff;background:var(--c);
+  box-shadow:0 -5px 18px rgba(15,42,92,.2);transform:translateY(calc(var(--tab)*var(--n)));
+  transition:transform .6s var(--halus),filter .2s;-webkit-tap-highlight-color:transparent}
+.dompet.buka .kartu{transform:translateY(calc(var(--kartu) + var(--tab)*var(--n)))}
+.dompet.buka .kartu[aria-expanded=true]{transform:none;z-index:0;transition:transform .6s var(--pegas),filter .2s,z-index 0s .3s}
+.kartu:active{filter:brightness(1.12)}
+.kartu:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:20px}
+.kartu .judul{flex:none;display:flex;align-items:center;gap:12px;height:var(--tab);padding:0 6px;line-height:1.25}
+.kartu svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.kartu b{display:block;font-size:17px}
+.kartu small{display:block;font-size:14px}
+.kartu img{flex:none;width:100%;height:auto;border-radius:10px;background:#fff}
+/* folder kaca: punggung di belakang kartu, lidah dan muka kaca di depan */
+.punggung,.map{position:absolute;inset:0 0 auto;pointer-events:none;transition:transform .6s var(--halus)}
+.punggung{z-index:-1;height:100%;border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(111,176,244,.5),rgba(29,95,209,.35));border:1px solid rgba(255,255,255,.8);transform:translateY(calc(var(--tab)*1.5))}
+.dompet.buka .punggung{transform:translateY(calc(var(--kartu) + var(--tab)*.5))}
+.map{z-index:2;height:calc(var(--dasar) + 40px);transform:translateY(calc(var(--tab)*4))}
+.dompet.buka .map{transform:translateY(calc(var(--kartu) + var(--tab)*3))}
+.lidah,.kantong{position:absolute;border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)}
+.lidah{left:0;top:4px;width:42%;height:60px;border-radius:18px 26px 0 0;background:rgba(190,217,250,.72)}
+.kantong{inset:var(--lidah) 0 0;border-radius:0 24px 0 0;background:linear-gradient(165deg,rgba(236,246,255,.8),rgba(168,206,250,.74));box-shadow:0 -8px 24px rgba(15,42,92,.2),inset 0 1px 0 #fff}
+.kantong span{position:absolute;left:26px;top:calc(var(--kantong) - 52px);font:500 24px/1 var(--serif);color:var(--navy)}
+
+/* ---------- Bento kaca: Pendidikan, Publikasi ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ubin{padding:30px;border-radius:28px;background:var(--kaca);border:1px solid var(--kaca-tepi);box-shadow:0 10px 30px rgba(29,95,209,.08);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ubin.besar{grid-column:span 2;grid-row:span 2}
+.ubin:not(.besar){display:flex;flex-direction:column;justify-content:flex-end}
+.ubin p{margin:0 0 14px;max-width:66ch}
+.ubin>:last-child{margin-bottom:0}
+.ubin.biru{background:linear-gradient(160deg,rgba(94,166,242,.42),rgba(159,208,255,.36))}
+.angka{display:block;font:500 clamp(54px,6.5vw,78px)/1 var(--serif);color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.taut{display:inline-block;padding:11px 20px;border-radius:14px;border:1.5px solid var(--biru);color:var(--biru);font-weight:600;text-decoration:none}
+
+/* ---------- Ticker ---------- */
+.ticker{display:flex;margin-top:84px;overflow:hidden;border-block:1px solid var(--garis);color:var(--redup);font-size:15px}
+.ticker ul{flex:none;display:flex;margin:0;padding:11px 0;list-style:none}
+.ticker li{padding-inline:22px;white-space:nowrap;border-right:1px solid var(--garis)}
+
+/* ---------- Dokumentasi: dua foto ditumpuk, garisnya digeser ---------- */
+.foto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.petunjuk{margin:-14px 0 24px;color:var(--redup)}
+.banding{--p:50%;position:relative;aspect-ratio:1400/788;overflow:hidden;border-radius:24px;background:#cfe4f8;box-shadow:0 8px 24px rgba(15,42,92,.16);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.banding button{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.banding button:first-child{z-index:1;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.banding button:focus-visible{outline-offset:-6px}
+.banding img{width:100%;height:100%}
+.banding.tarik,.banding.tarik button{cursor:ew-resize}
+.garis{position:absolute;z-index:2;inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 10px rgba(15,42,92,.4);pointer-events:none}
+.pegangan{position:absolute;z-index:3;top:50%;left:clamp(30px,var(--p),100% - 30px);display:grid;place-items:center;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;cursor:ew-resize;color:var(--navy);background:rgba(255,255,255,.86);box-shadow:0 4px 16px rgba(15,42,92,.35)}
+.pegangan svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.banding input{position:absolute;z-index:4;left:50%;top:50%;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.banding input:focus-visible~.pegangan{outline:3px solid var(--biru);outline-offset:3px}
+
+/* ---------- Kontak: menunggu di bawah lembar utama ---------- */
+.penutup{background:linear-gradient(180deg,#c9e1fb,#e3f0fe)}
+.penutup section{padding-top:64px}
+@media (min-height:600px) and (prefers-reduced-motion:no-preference){.penutup{position:sticky;bottom:0}}
+.kontak-baris{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:20px 0;border-top:1px solid var(--garis)}
+.kontak-baris a{font:500 clamp(23px,4.4vw,40px)/1.3 var(--serif);color:var(--navy);text-decoration:none;overflow-wrap:anywhere}
+.salin{padding:11px 18px;border:1.5px solid var(--garis);border-radius:14px;background:none;color:var(--navy);font-weight:600;cursor:pointer}
+footer{padding:44px 0 36px;color:var(--navy)}
+footer b{display:block;font:italic 500 clamp(28px,4vw,42px)/1.2 var(--serif)}
+footer p{margin:8px 0 0}
+
+/* ---------- Lightbox ---------- */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;touch-action:pan-y pinch-zoom}
+dialog::backdrop{background:rgba(214,234,253,.72);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.layar{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:16px;padding:24px 20px 28px}
+.layar img{width:min(1200px,100%,(100dvh - 140px)*1.7766);height:auto;border-radius:20px;box-shadow:0 24px 70px rgba(15,42,92,.32);user-select:none;-webkit-user-drag:none}
+.kendali{display:flex;align-items:center;gap:4px;padding:6px;border-radius:20px;color:var(--navy);background:rgba(255,255,255,.72);border:1px solid #fff;box-shadow:0 8px 26px rgba(15,42,92,.16)}
+.kendali button{min-width:48px;height:46px;padding:0 14px;border:0;border-radius:14px;background:none;font-weight:600;cursor:pointer}
+.kendali output{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;translate:-50% 28px;scale:.96;opacity:0;visibility:hidden;padding:13px 22px;border-radius:16px;font-weight:600;color:var(--navy);max-width:calc(100vw - 40px);text-align:center;
+  background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:0 12px 36px rgba(15,42,92,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:translate .3s var(--halus),scale .3s var(--halus),opacity .2s,visibility 0s .3s}
+.toast.tampil{translate:-50% 0;scale:1;opacity:1;visibility:visible;transition:translate .6s var(--pegas),scale .6s var(--pegas),opacity .2s,visibility 0s}
+
+/* ---------- Pegas saat ditekan ---------- */
+.tekan{transition:scale .55s var(--pegas),translate .45s var(--halus),background-color .2s,box-shadow .3s}
+.tekan:active{scale:.94;transition-duration:.12s,.45s,.2s,.3s}
+@media (hover:hover) and (pointer:fine){
+  .banding:hover:not(.tarik){scale:1.025;box-shadow:0 16px 38px rgba(15,42,92,.26)}
+  .tombol:hover{background:#6a1826}
+  .taut:hover,.salin:hover,.kendali button:hover{background:rgba(29,95,209,.1)}
+  .kontak-baris a:hover{color:var(--biru)}
+  .kartu:hover{filter:brightness(1.07)}
+}
+
+/* ---------- Gerak saat digulir ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .muncul{opacity:0;translate:0 34px}
+  .js .muncul.tiba{opacity:1;translate:none;transition:opacity .6s var(--halus) var(--jeda,0s),translate .9s var(--halus) var(--jeda,0s),scale .55s var(--pegas),transform .35s var(--halus),box-shadow .3s}
+  /* judul terbuka dari kiri */
+  .js .kepala h2{clip-path:inset(-.1em 100% -.2em 0)}
+  .js .kepala.tiba h2{clip-path:inset(-.1em -.1em -.2em 0);transition:clip-path .9s var(--halus) .08s}
+  h1 span{animation:naik .9s var(--halus) both;animation-delay:calc(var(--i)*45ms)}
+  @keyframes naik{from{transform:translateY(.55em);opacity:0}}
+  .cairan i{animation:cair 19s ease-in-out infinite alternate}
+  .cairan i:nth-child(2){animation-duration:23s;animation-delay:-8s}
+  .cairan i:nth-child(3){animation-duration:27s;animation-delay:-15s}
+  @keyframes cair{
+    0%{border-radius:58% 42% 46% 54%/52% 46% 54% 48%;transform:none}
+    33%{border-radius:42% 58% 60% 40%/46% 60% 40% 54%;transform:translate(3%,-2%) rotate(5deg)}
+    66%{border-radius:54% 46% 38% 62%/62% 42% 58% 38%;transform:translate(-3%,2%) rotate(-4deg) scale(1.03)}
+    100%{border-radius:40% 60% 54% 46%/48% 54% 46% 52%;transform:translate(2%,1%) rotate(3deg)}
+  }
+  .aurora i{animation:aurora 34s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){animation-duration:42s}
+  .aurora i:nth-child(3){animation-duration:38s;animation-delay:-12s}
+  @keyframes aurora{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+  .ticker ul{animation:jalan 48s linear infinite}
+  .ticker:hover ul{animation-play-state:paused}
+  @keyframes jalan{to{transform:translateX(-100%)}}
+}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 40px)}
+  html{scroll-padding-top:104px}
+  .nav .wrap{flex-direction:column;align-items:stretch;gap:0;height:auto;padding-top:10px}
+  .nav nav{margin-inline:-20px;padding:0 10px 4px}
+  .nav nav a{padding:10px 11px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0 16px}
+  .hero p{margin:20px 0 26px;font-size:17px}
+  .potret{width:min(370px,88%)}
+  .lembar{padding-bottom:68px;border-radius:0 0 28px 28px}
+  section{padding-top:64px}
+  .kepala{gap:12px;margin-bottom:24px}
+  .kepala span{font-size:17px}
+  .daftar>li,.keahlian>li{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0}
+  .dompet-area{grid-template-columns:minmax(0,1fr);gap:22px}
+  .dompet-area p{max-width:none;margin-bottom:8px}
+  .dompet-lebar{width:min(480px,100%);margin-inline:auto}
+  .dompet{--kantong:120px}
+  .linimasa{padding-left:28px}
+  .linimasa>li:not(.isi){padding-bottom:34px}
+  .linimasa>li:not(.isi)::before{left:-28px}
+  .ticker{margin-top:68px}
+  .kartu{inset-inline:12px}
+  .dompet{--gambar:calc((100cqw - 48px)*var(--r))}
+  .kartu b{font-size:16px}
+  .bento{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ubin,.ubin.besar{grid-column:auto;grid-row:auto;padding:22px;border-radius:24px}
+  .foto{grid-template-columns:minmax(0,1fr);gap:16px}
+  @media (max-width:350px){.kartu b{font-size:15px}.kartu .judul{gap:9px;padding:0}}
+  .banding{border-radius:20px}
+  .penutup section{padding-top:44px}
+  footer{padding:30px 0 26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ticker ul{flex:1;flex-wrap:wrap;justify-content:center}
+  .ticker ul+ul,.ikuti{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="wrap">
+<a class="nama" href="#atas">Nafila Firda Dhiyaulhaq</a>
+<nav aria-label="Bagian halaman"><i class="penanda"></i><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#sertifikat">Sertifikat</a><a href="#pendidikan">Pendidikan</a><a href="#publikasi">Publikasi</a><a href="#dokumentasi">Dokumentasi</a><a href="#kontak">Kontak</a></nav>
+</div><div class="maju"></div></div>
+
+<main class="lembar" id="atas">
+<div class="latar" aria-hidden="true"><div class="aurora"><i></i><i></i><i></i></div></div>
+<div class="wrap">
+
+<header class="hero">
+<div class="hero-teks">
+<h1 aria-label="Portofolio"><span style="--i:0">P</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">O</span><span style="--i:5">F</span><span style="--i:6">O</span><span style="--i:7">L</span><span style="--i:8">I</span><span style="--i:9">O</span></h1>
+<p>Saya <strong>Nafila Firda Dhiyaulhaq</strong>, staf keuangan dan akuntansi dengan pengalaman 3 tahun lebih. Saya lulusan S1 Akuntansi Syariah dengan IPK 3,74, dan sudah bersertifikasi Brevet A&amp;B dan CTT.</p>
+<a class="tombol tekan magnet" href="#kontak">Hubungi saya</a>
+</div>
+<div class="potret">
+<div class="cairan" aria-hidden="true"><i></i><i></i><i></i></div>
+<img src="assets/foto-nafila-warna-asli.png" width="586" height="943" alt="Nafila Firda Dhiyaulhaq" fetchpriority="high">
+<div class="kini"><b>Staf Keuangan di UNISSULA</b><span>Semarang, Januari 2024 – sekarang</span></div>
+</div>
+</header>
+
+<section id="pengalaman">
+<div class="kepala"><span>01</span><h2>Pengalaman</h2></div>
+<ul class="daftar linimasa">
+<li class="isi" aria-hidden="true"></li>
+<li><div class="kapan">Jan 2024 – sekarang</div><div><h3>Staf Keuangan, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3>
+<ul>
+<li>Mencatat transaksi keuangan harian, bulanan, dan tahunan.</li>
+<li>Menyusun laporan keuangan: neraca, laba rugi, dan arus kas.</li>
+<li>Memantau dan merekonsiliasi akun secara berkala supaya saldonya cocok dan selisihnya kecil.</li>
+<li>Menyusun rencana anggaran dan belanja tahunan, mulai dari mengumpulkan rencana kegiatan divisi, menyesuaikannya dengan pendapatan, sampai disetujui pimpinan.</li>
+<li>Berkoordinasi dengan seluruh divisi soal realisasi anggaran, dan membuat laporan berkala untuk pimpinan.</li>
+</ul>
+<p class="hasil">Mengelola anggaran tahunan lebih dari <span class="hitung" style="min-width:1ch">5</span> miliar untuk <span class="hitung" style="min-width:2ch">11</span> divisi, dengan penyesuaian terhadap pendapatan dan realisasi anggaran yang terjaga di kisaran <span class="hitung" style="min-width:2ch">75</span>% dari rencana.</p></div></li>
+<li><div class="kapan">Okt – Des 2023</div><div><h3>Staf Administrasi, Universitas Islam Sultan Agung (UNISSULA), Semarang</h3><p>Membantu mencatat transaksi, mengarsipkan bukti keuangan, menyusun laporan keuangan bulanan, dan melakukan rekonsiliasi bank.</p></div></li>
+<li><div class="kapan">2023 – sekarang</div><div><h3>Pengalaman Organisasi</h3>
+<h4>Divisi Rumah Tangga Majelis Pengajian Difabel, Semarang</h4><div class="kapan">Maret 2024 – sekarang</div><p>Mengoordinasikan persiapan teknis kegiatan dan membantu sebagai penerjemah bahasa isyarat.</p>
+<h4>Administrasi Center of Al Inaaroh Future Studies, Batang</h4><div class="kapan">Agustus – Oktober 2023</div><p>Mengelola database anggota, surat-menyurat, arsip dokumen, dan anggaran kegiatan.</p></div></li>
+</ul>
+</section>
+
+<section id="keahlian">
+<div class="kepala"><span>02</span><h2>Keahlian</h2></div>
+<ul class="daftar keahlian">
+<li><h3>Microsoft Excel</h3><p>Pivot, VLOOKUP, SUMIFS, dan Google Sheets untuk rekap dan pemeriksaan angka.</p></li>
+<li><h3>Laporan keuangan</h3><p>Neraca, laba rugi, arus kas, PSAK, rekonsiliasi bank &amp; akun, budgeting &amp; RAB.</p></li>
+<li><h3>Arsip dokumen</h3><p>Memberi nama dan mengelompokkan berkas supaya mudah ditemukan lagi.</p></li>
+<li><h3>Perpajakan</h3><p>Brevet A&amp;B dan CTT, PPN, PPh 21/23, perhitungan dan administrasi perpajakan.</p></li>
+<li><h3>Administrasi</h3><p>Mengurus surat dan data unit, serta menindaklanjuti berkas sampai selesai.</p></li>
+</ul>
+</section>
+
+<section id="sertifikat">
+<div class="kepala"><span>03</span><h2>Sertifikat</h2></div>
+<div class="dompet-area">
+<div><p>Klik salah satu kartu untuk melihat sertifikatnya. Klik lagi untuk memasukkannya kembali.</p>
+<p class="kecil">Nomor sertifikat dan data pribadi disensor. Dokumen asli tersedia saat proses rekrutmen.</p></div>
+<div class="dompet-lebar muncul"><div class="dompet">
+<div class="punggung"></div>
+<button class="kartu" style="--c:#0f2a5c;--n:0" aria-expanded="false"><span class="judul"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg><span><b>Certified Tax Technician</b><small>Sertifikat</small></span></span><img src="sertifikat/ctt-atpi.jpg" width="820" height="1160" alt="Sertifikat Kompetensi CTT ATPI, nomor disensor"></button>
+<button class="kartu" style="--c:#802030;--n:1" aria-expanded="false"><span class="judul"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>Sebutan Profesi CTT</b><small>ATPI, 2031</small></span></span><img src="sertifikat/ctt-profesi.jpg" width="820" height="1160" alt="Sertifikat sebutan profesi CTT, data pribadi disensor"></button>
+<button class="kartu" style="--c:#3f6593;--n:2" aria-expanded="false"><span class="judul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8"/></svg><span><b>Brevet A&amp;B Terapan</b><small>Pajak</small></span></span><img src="sertifikat/brevet-ab.jpg" width="820" height="1160" alt="Sertifikat Brevet A dan B Terapan, nomor disensor"></button>
+<button class="kartu" style="--c:#1d5fd1;--n:3" aria-expanded="false"><span class="judul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4Z"/></svg><span><b>Jasa Pengelola Keuangan</b><small>BNSP</small></span></span><img src="sertifikat/bnsp-keuangan.jpg" width="820" height="1069" alt="Sertifikat Kompetensi BNSP, nomor disensor"></button>
+<div class="map"><div class="lidah"></div><div class="kantong"><span>4 sertifikat</span></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="pendidikan">
+<div class="kepala"><span>04</span><h2>Pendidikan</h2></div>
+<div class="bento">
+<div class="ubin besar muncul"><h3>S1 Akuntansi Syariah, UIN Walisongo Semarang</h3>
+<p><strong>Skripsi:</strong> Analisis Pengaruh Pendapatan Premi, Klaim, Hasil Investasi dan Hasil Underwriting terhadap Pertumbuhan Aset Asuransi Syariah yang Terdaftar di OJK Tahun 2017–2021.</p>
+<p>Penelitian kuantitatif ini memakai laporan keuangan 7 perusahaan asuransi syariah (35 observasi), diolah dengan regresi data panel di EViews. Hasilnya, pendapatan premi berpengaruh positif signifikan terhadap pertumbuhan aset dan klaim berpengaruh negatif signifikan. Hasil investasi dan hasil underwriting tidak berpengaruh signifikan.</p>
+<p><a class="taut tekan magnet" href="https://share.google/kmm07pj604PG7EOZn" target="_blank" rel="noopener">Baca skripsinya</a></p></div>
+<div class="ubin biru muncul" style="--jeda:.08s"><span class="angka hitung" style="text-align:left">3,74</span><p>IPK</p></div>
+<div class="ubin muncul" style="--jeda:.16s"><span class="angka">2023</span><p>Tahun lulus</p></div>
+</div>
+</section>
+
+<section id="publikasi">
+<div class="kepala"><span>05</span><h2>Publikasi</h2></div>
+<div class="bento">
+<div class="ubin biru muncul"><h3><em>Indonesian Journal of Sustainability</em></h3><p>Vol. 5 No. 1 (2026), hlm. 50–57</p></div>
+<div class="ubin besar muncul" style="--jeda:.08s"><h3>Islamization and Javanese Culture in the Era of Sultan Agung: The Dynamics of Education, Art and Spirituality in the Mataram Sultanate</h3>
+<p>Penulis: Tiwi Fadlilatul Azna &amp; Nafila Firda Dhiyaulhaq</p>
+<p>Artikel ini membahas pertemuan nilai Islam dan tradisi Jawa pada masa Sultan Agung, dilihat dari pendidikan keraton, seni religius, dan spiritualitas. Pendekatannya kualitatif historis-budaya.</p>
+<p><a class="taut tekan magnet" href="https://doi.org/10.30659/ijsunissula.5.1.50-57" target="_blank" rel="noopener">Baca jurnalnya</a></p></div>
+</div>
+</section>
+
+</div>
+<div class="ticker"><ul><li>Brevet A&amp;B</li><li>Certified Tax Technician</li><li>PSAK</li><li>PPN</li><li>PPh 21/23</li><li>Rekonsiliasi bank &amp; akun</li><li>Budgeting &amp; RAB</li><li>Microsoft Excel</li><li>Google Sheets</li><li>EViews</li></ul><ul aria-hidden="true"><li>Brevet A&amp;B</li><li>Certified Tax Technician</li><li>PSAK</li><li>PPN</li><li>PPh 21/23</li><li>Rekonsiliasi bank &amp; akun</li><li>Budgeting &amp; RAB</li><li>Microsoft Excel</li><li>Google Sheets</li><li>EViews</li></ul></div>
+<div class="wrap">
+
+<section id="dokumentasi">
+<div class="kepala"><span>06</span><h2>Dokumentasi</h2></div>
+<p class="petunjuk">Geser garisnya ke kiri atau kanan untuk melihat foto di baliknya. Klik foto untuk memperbesar.</p>
+<div class="foto">
+<div class="banding muncul"><button aria-label="Perbesar foto dokumentasi 1"><img src="assets/dokumentasi/dok-1.jpg" width="1400" height="788" alt="Foto dokumentasi kegiatan 1" loading="lazy" draggable="false"></button><button aria-label="Perbesar foto dokumentasi 2"><img src="assets/dokumentasi/dok-2.jpg" width="1400" height="788" alt="Foto dokumentasi kegiatan 2" loading="lazy" draggable="false"></button><input type="range" min="0" max="100" value="50" aria-label="Geser batas foto 1 dan foto 2"><i class="garis"></i><span class="pegangan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+<div class="banding muncul" style="--jeda:.08s"><button aria-label="Perbesar foto dokumentasi 3"><img src="assets/dokumentasi/dok-3.jpg" width="1400" height="788" alt="Foto dokumentasi kegiatan 3" loading="lazy" draggable="false"></button><button aria-label="Perbesar foto dokumentasi 4"><img src="assets/dokumentasi/dok-4.jpg" width="1400" height="788" alt="Foto dokumentasi kegiatan 4" loading="lazy" draggable="false"></button><input type="range" min="0" max="100" value="50" aria-label="Geser batas foto 3 dan foto 4"><i class="garis"></i><span class="pegangan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+</div>
+</section>
+
+</div>
+<div id="kontak"></div>
+</main>
+
+<div class="penutup">
+<section class="wrap" aria-label="Kontak">
+<div class="kepala"><span>07</span><h2>Kontak</h2></div>
+<div class="kontak-baris"><a href="mailto:nafilafirda01@gmail.com">nafilafirda01@gmail.com</a><button class="salin tekan magnet" type="button">Salin email</button></div>
+<div class="kontak-baris"><a href="https://linkedin.com/in/nafila-firda-8b74b0281" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+<footer class="wrap"><b>Nafila Firda Dhiyaulhaq</b><p>Accounting &amp; Tax, Brevet A&amp;B, Certified Tax Technician</p></footer>
+</div>
+<div class="ikuti" aria-hidden="true"></div>
+
+<dialog aria-label="Foto dokumentasi diperbesar"><div class="layar"><img alt="" width="1400" height="788">
+<div class="kendali"><button class="tekan" data-geser="-1" aria-label="Foto sebelumnya">‹</button><output></output><button class="tekan" data-geser="1" aria-label="Foto berikutnya">›</button><button class="tekan" data-tutup>Tutup</button></div></div></dialog>
+<div class="toast" role="status"></div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tenang=matchMedia('(prefers-reduced-motion:reduce)');
+const pegas=getComputedStyle(document.documentElement).getPropertyValue('--pegas').trim();
+
+/* muncul sekali saat digulir */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('tiba');io.unobserve(e.target)}}),{threshold:.08});
+$$('.muncul,.kepala').forEach(el=>io.observe(el));
+
+/* penanda navigasi mengikuti bagian yang sedang dibaca */
+const nav=$('.nav nav'), penanda=$('.penanda'), tautan=$$('a',nav), bagian=tautan.map(a=>$(a.hash));
+let kini=-2;
+function tandai(paksa){
+  const batas=innerHeight*.4; let i=-1;
+  bagian.forEach((b,k)=>{if(b.getBoundingClientRect().top<batas)i=k});
+  if(scrollY+innerHeight>document.documentElement.scrollHeight-4)i=bagian.length-1;
+  if(i===kini&&!paksa)return; kini=i;
+  tautan.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  if(i<0){penanda.style.opacity=0;nav.scrollTo({left:0});return}
+  const a=tautan[i];
+  penanda.style.cssText='opacity:1;width:'+a.offsetWidth+'px;translate:'+a.offsetLeft+'px';
+  nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:tenang.matches?'auto':'smooth'});
+  requestAnimationFrame(()=>penanda.classList.add('siap'));
+}
+let antre=false;
+addEventListener('scroll',()=>{if(!antre){antre=true;requestAnimationFrame(()=>{antre=false;tandai();gulir()})}},{passive:true});
+addEventListener('resize',()=>{tandai(true);gulir()}); tandai();
+if(document.fonts)document.fonts.ready.then(()=>tandai(true));
+
+/* digulir: bilah kemajuan, linimasa terisi, latar bergerak lebih lambat (foto tetap diam) */
+const maju=$('.maju'), lini=$('.linimasa'), isiLini=$('.isi',lini), cairan=$('.cairan'), aurora=$$('.aurora i');
+function gulir(){
+  const sisa=document.documentElement.scrollHeight-innerHeight, r=lini.getBoundingClientRect();
+  maju.style.transform='scaleX('+(sisa>0?Math.min(1,scrollY/sisa):0)+')';
+  isiLini.style.transform='scaleY('+(tenang.matches?1:Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)))+')';
+  if(tenang.matches)return;
+  if(scrollY<innerHeight*1.5)cairan.style.translate='0 '+scrollY*.07+'px';
+  aurora.forEach((a,k)=>a.style.translate='0 '+scrollY*-.02*(k+1)+'px');
+}
+gulir();
+/* kontak tertutup lembar utama sampai akhir halaman: buka saat difokus dengan keyboard */
+$('.penutup').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))scrollTo({top:document.documentElement.scrollHeight})});
+
+/* angka menghitung sekali saat terlihat */
+const hitung=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; hitung.unobserve(e.target);
+  const el=e.target, akhir=el.textContent, n=parseFloat(akhir.replace(',','.')), d=(akhir.split(',')[1]||'').length, t0=performance.now();
+  (function maju(t){const p=Math.min(1,Math.max(0,t-t0)/1300); el.textContent=p<1?(n*(1-(1-p)**3)).toFixed(d).replace('.',','):akhir; if(p<1)requestAnimationFrame(maju)})(t0);
+}),{threshold:.6});
+if(!tenang.matches)$$('.hitung').forEach(el=>hitung.observe(el));
+
+/* huruf PORTOFOLIO tertarik ke kursor/jari. Hanya mendengarkan, tidak menahan gulir */
+const hero=$('.hero'), h1=$('h1'), huruf=$$('span',h1);
+function tarik(e){
+  if(tenang.matches)return;
+  const r=h1.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, jauh=r.height*1.9; let kena=false;
+  huruf.forEach(s=>{
+    const dx=x-s.offsetLeft-s.offsetWidth/2, dy=y-s.offsetTop-s.offsetHeight/2, k=Math.max(0,1-Math.hypot(dx,dy)/jauh);
+    if(k)kena=true; s.style.translate=k?dx*k*.22+'px '+dy*k*.34+'px':'';
+  });
+  h1.classList.toggle('ditarik',kena);
+}
+function lepasHuruf(){h1.classList.remove('ditarik');huruf.forEach(s=>s.style.translate='')}
+for(const n of ['pointerdown','pointermove'])hero.addEventListener(n,tarik,{passive:true});
+hero.addEventListener('pointerleave',lepasHuruf); hero.addEventListener('pointercancel',lepasHuruf);
+
+/* khusus mouse: tombol magnet, ubin miring, lingkaran pengikut */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!tenang.matches){
+  $$('.magnet').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.18+'px '+(e.clientY-r.top-r.height/2)*.28+'px'});
+    b.addEventListener('pointerleave',()=>b.style.translate='');
+  });
+  $$('.ubin').forEach(u=>{
+    u.addEventListener('pointermove',e=>{const r=u.getBoundingClientRect(),m=u.matches('.besar')?2:5;u.style.transform='perspective(900px) rotateX('+((e.clientY-r.top)/r.height-.5)*-m+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*m+'deg)'});
+    u.addEventListener('pointerleave',()=>u.style.transform='');
+  });
+  const ikuti=$('.ikuti'); let tx=0,ty=0,cx=0,cy=0,jalan=false;
+  function kejar(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;ikuti.style.translate=cx+'px '+cy+'px';jalan=Math.hypot(tx-cx,ty-cy)>.3;if(jalan)requestAnimationFrame(kejar)}
+  addEventListener('pointermove',e=>{
+    tx=e.clientX;ty=e.clientY;
+    if(!ikuti.matches('.ada')){cx=tx;cy=ty;ikuti.classList.add('ada')}
+    ikuti.classList.toggle('besar',!!e.target.closest('a,button'));
+    if(!jalan){jalan=true;requestAnimationFrame(kejar)}
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>ikuti.classList.remove('ada'));
+}
+
+/* dompet: satu kartu naik, kartu lain tetap terbaca di atas kantong */
+const dompet=$('.dompet'), kartu=$$('.kartu',dompet);
+kartu.forEach(k=>k.addEventListener('click',()=>{
+  const buka=k.getAttribute('aria-expanded')!=='true', img=$('img',k); let n=0;
+  if(buka)dompet.style.setProperty('--r',(img.getAttribute('height')/img.getAttribute('width')).toFixed(4));
+  kartu.forEach((x,i)=>{
+    const aktif=buka&&x===k;
+    x.setAttribute('aria-expanded',aktif);
+    x.style.setProperty('--n',buka?(aktif?0:n++):i);
+  });
+  dompet.classList.toggle('buka',buka);
+  /* kartu yang naik jangan tertutup navigasi */
+  if(buka&&dompet.getBoundingClientRect().top<$('.nav').offsetHeight)dompet.scrollIntoView({block:'start',behavior:tenang.matches?'auto':'smooth'});
+}));
+
+/* foto: membesar dari tempatnya, geser untuk pindah, kembali ke tempatnya */
+const dlg=$('dialog'), besar=$('img',dlg), foto=$$('.banding button'); let aktif=0, sibuk=false;
+function isi(i){
+  aktif=(i+foto.length)%foto.length;
+  const s=$('img',foto[aktif]); besar.src=s.src; besar.alt=s.alt; $('output',dlg).value=(aktif+1)+' / '+foto.length;
+}
+function dari(el){
+  const a=el.getBoundingClientRect(), b=besar.getBoundingClientRect();
+  return 'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+')';
+}
+foto.forEach((f,i)=>f.addEventListener('click',()=>{
+  isi(i); dlg.showModal(); document.documentElement.style.overflow='hidden';
+  if(!tenang.matches)besar.animate([{transform:dari(f)},{transform:'none'}],{duration:620,easing:pegas});
+}));
+function tutup(){
+  if(sibuk||!dlg.open)return;
+  if(tenang.matches)return dlg.close();
+  sibuk=true;
+  const g=besar.animate([{transform:'none'},{transform:dari(foto[aktif])}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  g.onfinish=()=>{dlg.close();g.cancel();sibuk=false};
+}
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';foto[aktif].focus({preventScroll:true})});
+dlg.addEventListener('cancel',e=>{e.preventDefault();tutup()});
+function pindah(d){
+  if(sibuk)return; isi(aktif+d);
+  if(!tenang.matches)besar.animate([{transform:'translateX('+d*70+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:480,easing:pegas});
+}
+$$('[data-geser]',dlg).forEach(b=>b.addEventListener('click',()=>pindah(+b.dataset.geser)));
+$('[data-tutup]',dlg).addEventListener('click',tutup);
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pindah(1);if(e.key==='ArrowLeft')pindah(-1)});
+let x0=null, digeser=false;
+dlg.addEventListener('pointerdown',e=>{digeser=false;x0=e.isPrimary&&!e.target.closest('.kendali')?e.clientX:null});
+dlg.addEventListener('pointermove',e=>{if(x0!==null&&e.isPrimary&&!tenang.matches)besar.style.transform='translateX('+(e.clientX-x0)*.6+'px)'});
+function lepas(e){
+  if(x0===null)return; const d=e.clientX-x0; x0=null; besar.style.transform='';
+  if(e.type==='pointerup'&&Math.abs(d)>45){digeser=true;pindah(d<0?1:-1)}
+}
+dlg.addEventListener('pointerup',lepas); dlg.addEventListener('pointercancel',lepas);
+dlg.addEventListener('click',e=>{if(!digeser&&!e.target.closest('.kendali'))tutup()});
+
+/* banding: seret mendatar untuk menggeser garis, ketuk untuk memperbesar, gulir tegak tetap jalan */
+$$('.banding').forEach(b=>{
+  const atur=$('input',b); let x0=null, p0=50, geser=false;
+  const pasang=v=>{v=Math.max(0,Math.min(100,v));b.style.setProperty('--p',v+'%');atur.value=v};
+  atur.addEventListener('input',()=>pasang(+atur.value));
+  b.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0){x0=e.clientX;p0=+atur.value;geser=false}});
+  b.addEventListener('pointermove',e=>{
+    if(x0===null||!e.isPrimary)return; const d=e.clientX-x0;
+    if(!geser&&Math.abs(d)>6){geser=true;b.setPointerCapture(e.pointerId);b.classList.add('tarik')}
+    if(geser)pasang(p0+d/b.clientWidth*100);
+  });
+  const usai=()=>{x0=null;b.classList.remove('tarik')};
+  for(const n of ['pointerup','pointercancel'])b.addEventListener(n,usai);
+  b.addEventListener('pointerleave',()=>{if(!geser)x0=null});
+  b.addEventListener('click',e=>{if(geser&&e.detail){e.stopPropagation();geser=false}},true);
+});
+
+/* salin email + toast */
+const toast=$('.toast'); let jam;
+function kabar(t){toast.textContent=t;toast.classList.add('tampil');clearTimeout(jam);jam=setTimeout(()=>toast.classList.remove('tampil'),2400)}
+$('.salin').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('nafilafirda01@gmail.com');kabar('Email disalin')}
+  catch(_){kabar('Tidak bisa menyalin. Tekan lama alamat emailnya.')}
+});
+})();
+</script>
+</body>
+</html>
